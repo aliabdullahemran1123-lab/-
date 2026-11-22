@@ -1,0 +1,46 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="verixa-erd-conceptual" name="ERD المفاهيمي">
+    <mxGraphModel dx="1600" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="المخطط المفاهيمي لبيانات VERIXA" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=26;fontStyle=1;fontColor=#173D35;" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="800" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="الكيانات الرئيسية وارتباطاتها دون تفاصيل أنواع الحقول أو جداول إطار العمل" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#526179;" vertex="1" parent="1">
+          <mxGeometry x="400" y="68" width="800" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="users" value="&lt;b&gt;المستخدم&lt;/b&gt;&lt;hr&gt;بيانات الحساب والدور&lt;br&gt;بيانات الطالب عند انطباقها&lt;br&gt;يمكن أن يكون طالبًا أو موظف إصدار أو فاعل حدث" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F0EBF8;strokeColor=#075B47;fontColor=#1F2937;fontSize=17;spacing=14;" vertex="1" parent="1">
+          <mxGeometry x="100" y="245" width="390" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="certificates" value="&lt;b&gt;الشهادة&lt;/b&gt;&lt;hr&gt;معرّف ورقم شهادة فريد&lt;br&gt;بيانات الخريج والمؤهل&lt;br&gt;ملف PDF وبصمته وحالته&lt;br&gt;بيانات إصدار ومعاملة Fabric" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3EFF8;strokeColor=#075B47;fontColor=#1F2937;fontSize=17;spacing=14;" vertex="1" parent="1">
+          <mxGeometry x="600" y="245" width="420" height="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="events" value="&lt;b&gt;حدث الشهادة&lt;/b&gt;&lt;hr&gt;نوع الحدث وتفاصيله&lt;br&gt;وقت التسجيل&lt;br&gt;فاعل الحدث اختياري" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EDF4EF;strokeColor=#6D8764;fontColor=#1F2937;fontSize=17;spacing=14;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="265" width="380" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-student" value="يرتبط بها كطالب (اختياري)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#D66C28;fontSize=14;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="users" target="certificates">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="530" y="320"/><mxPoint x="565" y="320"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-issuer" value="يصدر (كل شهادة لها مُصدر)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#9C84C4;fontSize=14;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="users" target="certificates">
+          <mxGeometry relative="1" x="0.55" as="geometry">
+            <Array as="points"><mxPoint x="530" y="430"/><mxPoint x="565" y="430"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-cert-event" value="تسجل لها أحداثًا (0..*)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#D66C28;fontSize=14;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="certificates" target="events">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel-actor" value="يكون فاعلًا للحدث (اختياري)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#9C84C4;fontSize=14;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="users" target="events">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="300" y="565"/><mxPoint x="1310" y="565"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" value="النظام يخزن بيانات الطالب داخل الشهادة حتى قبل ربطها بحساب مستخدم. لا تمثل سجلات التحقق العام كيانًا مستقلًا؛ لا يوجد جدول لها." style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#526179;" vertex="1" parent="1">
+          <mxGeometry x="180" y="700" width="1240" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

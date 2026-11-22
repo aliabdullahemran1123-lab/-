@@ -1,0 +1,79 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="verixa-bfd" name="الوظائف الرئيسية للنظام">
+    <mxGraphModel dx="3939" dy="1748" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="system" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#65518F;strokeColor=#53417E;fontColor=#FFFFFF;fontSize=21;fontStyle=1;" value="نظام VERIXA&#xa;توثيق الشهادات الجامعية" vertex="1">
+          <mxGeometry height="92" width="400" x="500" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="accounts" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F0EBF8;strokeColor=#9C84C4;fontColor=#241953;fontSize=16;spacing=12;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;إدارة الحسابات&lt;br&gt;• تسجيل الطالب&lt;br&gt;• الدخول والخروج&lt;br&gt;• صلاحيات الأدوار&lt;/font&gt;" vertex="1">
+          <mxGeometry height="155" width="330" x="60" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="student" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F7F5FC;strokeColor=#CBBBDC;fontColor=#393446;fontSize=16;spacing=12;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;بوابة الطالب&lt;br&gt;• عرض الشهادات المرتبطة&lt;br&gt;• عرض حالة الشهادة&lt;br&gt;• تنزيل الشهادة المسموح بها&lt;/font&gt;" vertex="1">
+          <mxGeometry height="155" width="380" x="490" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="dashboard" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F3EFF8;strokeColor=#9C84C4;fontColor=#59477A;fontSize=16;spacing=12;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;لوحة موظف التسجيل&lt;br&gt;• عرض الشهادات والإحصاءات&lt;br&gt;• الوصول لإجراءات الإصدار&lt;br&gt;• إعادة محاولة التوثيق المعلق&lt;/font&gt;" vertex="1">
+          <mxGeometry height="155" width="390" x="930" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="issue" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F0EBF8;strokeColor=#9C84C4;fontColor=#241953;fontSize=16;spacing=12;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;إصدار الشهادات&lt;br&gt;• إدخال بيانات الخريج&lt;br&gt;• إنشاء PDF ورمز QR&lt;br&gt;• حفظ الملف وحساب SHA-256&lt;/font&gt;" vertex="1">
+          <mxGeometry height="155" width="330" x="-340" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="anchoring" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EDF4EF;strokeColor=#83B69A;fontColor=#426A50;fontSize=16;spacing=12;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;طلب التوثيق&lt;br&gt;• إرسال بيانات المعاملة إلى بوابة Fabric&lt;br&gt;• التحقق من الرد وتحديث الحالة&lt;br&gt;• إعادة المحاولة بطلب موظف مخوّل&lt;/font&gt;" vertex="1">
+          <mxGeometry height="155" width="380" x="1920" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="public" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F7F5FC;strokeColor=#CBBBDC;fontColor=#393446;fontSize=16;spacing=12;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;التحقق العام&lt;br&gt;• البحث برقم الشهادة أو QR&lt;br&gt;• عرض الحالة&lt;br&gt;• فحص سلامة PDF الموثقة&lt;/font&gt;" vertex="1">
+          <mxGeometry height="155" width="390" x="1420" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="system" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#9C84C4;strokeWidth=2;" target="accounts">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="220" />
+              <mxPoint x="225" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="system" style="html=1;endArrow=none;strokeColor=#9C84C4;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;" target="student">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="260" />
+              <mxPoint x="700" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="system" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#9C84C4;strokeWidth=2;" target="dashboard">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="220" />
+              <mxPoint x="1125" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="system" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#9C84C4;strokeWidth=2;" target="issue">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="220" />
+              <mxPoint x="-175" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="system" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#9C84C4;strokeWidth=2;" target="anchoring">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="220" />
+              <mxPoint x="2110" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="system" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#9C84C4;strokeWidth=2;" target="public">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="220" />
+              <mxPoint x="1615" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

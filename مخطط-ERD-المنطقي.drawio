@@ -1,0 +1,47 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="verixa-erd-logical" name="ERD المنطقي">
+    <mxGraphModel dx="3370" dy="902" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="users" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#075B47;fontColor=#1F2937;spacing=0;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-family:Arial;font-size:14px&quot;&gt;&lt;tr&gt;&lt;th colspan=&quot;2&quot; style=&quot;background-color:#075B47;color:#ffffff;padding:8px;border:1px solid #526A62&quot;&gt;users — المستخدمون&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;PK&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;id&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;UQ&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;email&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;name, password, remember_token&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;email_verified_at (nullable; not required for current registration)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;UQ&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;student_number (nullable)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;enrollment_year (nullable), role&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;created_at, updated_at&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="260" width="430" x="-20" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="certificates" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#075B47;fontColor=#1F2937;spacing=0;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-family:Arial;font-size:14px&quot;&gt;&lt;tr&gt;&lt;th colspan=&quot;2&quot; style=&quot;background-color:#075B47;color:#ffffff;padding:8px;border:1px solid #526A62&quot;&gt;certificates — الشهادات&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;PK&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;id&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;UQ&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;certificate_number&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;FK&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;user_id → users.id (nullable)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;FK&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;issued_by → users.id&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;student_name, student_number, student_email&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;degree, faculty, major, gpa (nullable)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;graduation_date, honors&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;file_path, source_file_path (nullable), file_hash&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;status, fabric_transaction_id (nullable, unique)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;issued_at, created_at, updated_at&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="310" width="350" x="780" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="events" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6D8764;fontColor=#1F2937;spacing=0;" value="&lt;table style=&quot;width:100%;border-collapse:collapse;font-family:Arial;font-size:14px&quot;&gt;&lt;tr&gt;&lt;th colspan=&quot;2&quot; style=&quot;background-color:#075B47;color:#ffffff;padding:8px;border:1px solid #526A62&quot;&gt;certificate_events — أحداث الشهادات&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;PK&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;id&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;FK&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;certificate_id → certificates.id&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;FK&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;actor_id → users.id (nullable)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;event, details (JSON, nullable)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;&lt;/td&gt;&lt;td style=&quot;border:1px solid #71857D;padding:5px 7px;&quot;&gt;created_at&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="190" width="270" x="1230" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-student" edge="1" parent="1" source="users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#D66C28;fontSize=13;labelBackgroundColor=#FFFFFF;" target="certificates" value="user_id (اختياري)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="580" y="250" />
+              <mxPoint x="600" y="250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-issuer" edge="1" parent="1" source="users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#9C84C4;fontSize=13;labelBackgroundColor=#FFFFFF;" target="certificates" value="issued_by">
+          <mxGeometry relative="1" x="0.55" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-event-cert" edge="1" parent="1" source="certificates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#D66C28;fontSize=13;labelBackgroundColor=#FFFFFF;" target="events" value="certificate_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-event-actor" edge="1" parent="1" source="users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#9C84C4;fontSize=13;labelBackgroundColor=#FFFFFF;" target="events" value="actor_id (اختياري)">
+          <mxGeometry relative="1" x="0.0227" as="geometry">
+            <Array as="points">
+              <mxPoint x="180" y="700" />
+              <mxPoint x="580" y="700" />
+              <mxPoint x="580" y="760" />
+              <mxPoint x="1425" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

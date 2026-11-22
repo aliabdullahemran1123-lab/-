@@ -1,0 +1,87 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="certificate-issuance" name="إصدار الشهادة وتوثيقها">
+    <mxGraphModel dx="1525" dy="481" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EDF4EF;strokeColor=#83B69A;fontSize=15;fontStyle=1;" value="بداية: موظف مخوّل" vertex="1">
+          <mxGeometry height="54" width="190" x="318" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="input" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#F3EFF8;strokeColor=#CBBBDC;fontSize=14;" value="إدخال بيانات الخريج والمؤهل&#xa;وإرفاق PDF مصدري اختياريًا" vertex="1">
+          <mxGeometry height="68" width="370" x="228" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="valid" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F3EFF8;strokeColor=#CBBBDC;fontSize=14;" value="هل البيانات صالحة؟&#xa;والملف PDF ≤ 10 MB؟" vertex="1">
+          <mxGeometry height="112" width="190" x="318" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="error" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FBF3E8;strokeColor=#F0DFC8;fontSize=14;" value="عرض أخطاء التحقق&#xa;والعودة إلى نموذج الإصدار" vertex="1">
+          <mxGeometry height="72" width="190" x="42" y="304" as="geometry" />
+        </mxCell>
+        <mxCell id="record" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F0EBF8;strokeColor=#9C84C4;fontSize=14;" value="إنشاء رقم شهادة فريد&lt;br&gt;وحفظ السجل&amp;nbsp;&lt;br&gt;وتسجيل الموظف&amp;nbsp;" vertex="1">
+          <mxGeometry height="78" width="380" x="223" y="437" as="geometry" />
+        </mxCell>
+        <mxCell id="pdf" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F0EBF8;strokeColor=#9C84C4;fontSize=15;" value="إنشاء شهادة PDF ورمز QR&#xa;وحفظ الملف في التخزين الخاص" vertex="1">
+          <mxGeometry height="72" width="380" x="223" y="546" as="geometry" />
+        </mxCell>
+        <mxCell id="hash" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F0EBF8;strokeColor=#9C84C4;fontSize=15;" value="حساب SHA-256 لملف PDF&#xa;وحفظ المسار والبصمة في سجل الشهادة" vertex="1">
+          <mxGeometry height="72" width="380" x="223" y="649" as="geometry" />
+        </mxCell>
+        <mxCell id="event" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EDF4EF;strokeColor=#83B69A;fontSize=15;" value="تسجيل حدث إصدار الشهادة&amp;nbsp;" vertex="1">
+          <mxGeometry height="60" width="380" x="223" y="752" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#F3EFF8;strokeColor=#CBBBDC;fontSize=14;" value="إرسال رقم الشهادة والبصمة وبيانات المؤهل&#xa;إلى بوابة الجامعة الداخلية" vertex="1">
+          <mxGeometry height="72" width="380" x="223" y="843" as="geometry" />
+        </mxCell>
+        <mxCell id="committed" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F3EFF8;strokeColor=#CBBBDC;fontSize=14;" value="هل عاد رد committed&#xa;ومعرّف المعاملة والبصمة مطابقة؟" vertex="1">
+          <mxGeometry height="116" width="200" x="313" y="948" as="geometry" />
+        </mxCell>
+        <mxCell id="verified" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EDF4EF;strokeColor=#83B69A;fontSize=14;" value="نعم: تحديث الحالة إلى verified&#xa;وحفظ transaction_id وتسجيل حدث التوثيق" vertex="1">
+          <mxGeometry height="78" width="258" x="569" y="967" as="geometry" />
+        </mxCell>
+        <mxCell id="pending" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FBF3E8;strokeColor=#F0DFC8;fontSize=14;" value="لا: تبقى pending_verification&#xa;وتسجيل حدث المحاولة المعلقة" vertex="1">
+          <mxGeometry height="78" width="258" x="-35" y="967" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="input">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="input" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="valid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="error" value="لا">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="error" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="input" value="تصحيح المدخلات">
+          <mxGeometry relative="1" x="0.1064" as="geometry">
+            <Array as="points">
+              <mxPoint x="10" y="340" />
+              <mxPoint x="10" y="224" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="record" value="نعم">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="record" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="pdf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="pdf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="hash">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="hash" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="event" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="gateway" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="committed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="committed" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="pending" value="لا">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="committed" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="verified" value="نعم">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

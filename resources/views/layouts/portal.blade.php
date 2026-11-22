@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f3ff">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/verixa-mark.svg') }}">
+    <title>@yield('title', 'VERIXA') | جامعة العلوم الحديثة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="portal-page">
+    {{-- غلاف صفحات البوابة: الهوية والتنقل والحساب. --}}
+    <header class="portal-header">
+        <a class="brand" href="{{ route('home') }}" aria-label="VERIXA الرئيسية"><img class="brand-logo-mark" src="{{ asset('images/verixa-mark.svg') }}" alt=""><span class="brand-copy"><strong>VERIXA</strong><small>جامعة العلوم الحديثة</small></span></a>
+        <nav class="portal-nav" aria-label="تنقل الصفحة">
+            @if (auth()->user()?->role === 'student')
+                <a href="{{ route('student.index') }}">شهاداتي</a>
+            @endif
+            <a href="{{ route('verify.show') }}">التحقق</a>
+        </nav>
+        @auth
+            <form method="POST" action="{{ route('logout') }}" class="portal-logout">@csrf <span>{{ auth()->user()->name }}</span><button type="submit">تسجيل الخروج</button></form>
+        @else
+            <a class="portal-account" href="{{ route('login') }}"><span class="portal-account-dot">م</span><span>تسجيل الدخول</span><span aria-hidden="true">↗</span></a>
+        @endauth
+    </header>
+    {{-- محتوى الصفحة يورّثه القالب عبر yield. --}}
+    <main class="portal-content">@yield('content')</main>
+    <footer class="portal-footer"><span>VERIXA <i>×</i> جامعة العلوم الحديثة</span><span>توثيق أكاديمي، بثقة رقمية.</span></footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="verixa-bfd-student" name="وظائف الطالب">
+    <mxGraphModel dx="1250" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1250" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="مخطط الوظائف — الطالب" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=26;fontStyle=1;fontColor=#241953;" vertex="1" parent="1"><mxGeometry x="350" y="18" width="550" height="48" as="geometry"/></mxCell>
+        <mxCell id="system" value="&lt;b&gt;نظام VERIXA&lt;/b&gt;&lt;br&gt;وظائف الطالب" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#65518F;strokeColor=#53417E;fontColor=#FFFFFF;fontSize=20;" vertex="1" parent="1"><mxGeometry x="475" y="115" width="300" height="90" as="geometry"/></mxCell>
+        <mxCell id="actor" value="الطالب" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#241953;fontSize=18;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="55" y="390" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="account" value="إدارة الحساب&lt;br&gt;• إنشاء حساب طالب&lt;br&gt;• تسجيل الدخول والخروج" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F0EBF8;strokeColor=#9C84C4;fontColor=#241953;fontSize=16;spacing=12;" vertex="1" parent="1"><mxGeometry x="310" y="300" width="270" height="145" as="geometry"/></mxCell>
+        <mxCell id="portal" value="استخدام بوابة الطالب&lt;br&gt;• عرض بيانات الحساب&lt;br&gt;• استعراض الشهادات المرتبطة&lt;br&gt;• معرفة حالة كل شهادة" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F7F5FC;strokeColor=#CBBBDC;fontColor=#393446;fontSize=16;spacing=12;" vertex="1" parent="1"><mxGeometry x="655" y="300" width="300" height="160" as="geometry"/></mxCell>
+        <mxCell id="download" value="الوصول إلى الشهادة&lt;br&gt;• عرض تفاصيل الشهادة&lt;br&gt;• تنزيل PDF وفق الصلاحية" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EDF4EF;strokeColor=#83B69A;fontColor=#426A50;fontSize=16;spacing=12;" vertex="1" parent="1"><mxGeometry x="655" y="555" width="300" height="130" as="geometry"/></mxCell>
+        <mxCell id="verify" value="فتح التحقق العام&lt;br&gt;• إدخال رقم الشهادة أو فتح QR&lt;br&gt;• الاطلاع على حالة الشهادة" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F3EFF8;strokeColor=#9C84C4;fontColor=#59477A;fontSize=16;spacing=12;" vertex="1" parent="1"><mxGeometry x="990" y="375" width="230" height="150" as="geometry"/></mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="system" target="account" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#9C84C4;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="system" target="portal" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#9C84C4;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="portal" target="download" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#9C84C4;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="actor" target="account" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#65518F;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="actor" target="portal" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#65518F;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="actor" target="verify" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#65518F;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="note" value="لا يتطلب التسجيل أو الدخول تأكيد البريد الإلكتروني. تنزيل الشهادة يتطلب جلسة دخول وتحقق النظام من صلاحية الوصول." style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#526179;" vertex="1" parent="1"><mxGeometry x="230" y="750" width="850" height="50" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

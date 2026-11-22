@@ -1,0 +1,85 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="certificate-details" name="خوارزمية تفاصيل الشهادة">
+    <mxGraphModel dx="838" dy="577" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=23;fontStyle=1;fontColor=#241953;" value="خوارزمية تفاصيل الشهادة" vertex="1">
+          <mxGeometry height="46" width="707" x="60" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#605873;" value="البحث برقم الشهادة وتطبيق صلاحيات المدير وموظف التسجيل ومالك الشهادة" vertex="1">
+          <mxGeometry height="32" width="707" x="60" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F0EBF8;strokeColor=#9C84C4;fontColor=#241953;fontSize=15;" value="طلب صفحة تفاصيل الشهادة" vertex="1">
+          <mxGeometry height="54" width="190" x="318" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="lookup" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F3EFF8;strokeColor=#9C84C4;fontColor=#59477A;fontSize=14;" value="البحث عن الشهادة برقمها" vertex="1">
+          <mxGeometry height="64" width="310" x="258" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="exists" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F3EFF8;strokeColor=#CBBBDC;fontColor=#59477A;fontSize=14;" value="هل عُثر على الشهادة؟" vertex="1">
+          <mxGeometry height="102" width="190" x="318" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="notfound" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FBF3E8;strokeColor=#F0DFC8;fontColor=#8D6533;fontSize=14;" value="لا: عرض 404" vertex="1">
+          <mxGeometry height="72" width="210" x="55" y="341" as="geometry" />
+        </mxCell>
+        <mxCell id="role" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F3EFF8;strokeColor=#CBBBDC;fontColor=#59477A;fontSize=13;" value="فحص صلاحية المستخدم&#xa;مدير أو موظف تسجيل أو مالك الطالب" vertex="1">
+          <mxGeometry height="112" width="250" x="288" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="forbidden" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FBF3E8;strokeColor=#F0DFC8;fontColor=#8D6533;fontSize=14;" value="غير مخوّل&#xa;رفض الوصول 403" vertex="1">
+          <mxGeometry height="72" width="210" x="600" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="render" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EDF4EF;strokeColor=#83B69A;fontColor=#426A50;fontSize=14;" value="عرض بيانات الشهادة وحالتها&#xa;وإنشاء رمز QR للتحقق" vertex="1">
+          <mxGeometry height="72" width="310" x="258" y="644" as="geometry" />
+        </mxCell>
+        <mxCell id="actions" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F3EFF8;strokeColor=#CBBBDC;fontColor=#59477A;fontSize=14;" value="تحديد الإجراءات المتاحة للدور" vertex="1">
+          <mxGeometry height="102" width="190" x="318" y="758" as="geometry" />
+        </mxCell>
+        <mxCell id="studentaction" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F7F5FC;strokeColor=#E6E2EC;fontColor=#393446;fontSize=14;" value="طالب أو مدير&#xa;عرض البيانات والتنزيل فقط" vertex="1">
+          <mxGeometry height="72" width="210" x="20" y="773" as="geometry" />
+        </mxCell>
+        <mxCell id="registrar" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F0EBF8;strokeColor=#9C84C4;fontColor=#241953;fontSize=13;" value="موظف التسجيل&#xa;عرض خيار إعادة المحاولة فقط إن كانت معلقة" vertex="1">
+          <mxGeometry height="72" width="210" x="600" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="download" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EDF4EF;strokeColor=#83B69A;fontColor=#426A50;fontSize=13;" value="طلب تنزيل PDF&#xa;الانتقال إلى فحص الملكية والملف" vertex="1">
+          <mxGeometry height="72" width="230" x="60" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="retry" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FBF3E8;strokeColor=#F0DFC8;fontColor=#8D6533;fontSize=13;" value="إعادة محاولة توثيق معلقة&#xa;لموظف التسجيل ثم تحديث الحالة" vertex="1">
+          <mxGeometry height="72" width="230" x="590" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#65518F;" target="lookup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="lookup" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#65518F;" target="exists">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="exists" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#65518F;" target="notfound" value="لا">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="exists" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#65518F;" target="role" value="نعم">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="role" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#65518F;" target="forbidden" value="لا">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="role" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#65518F;" target="render" value="نعم">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="render" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#65518F;" target="actions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="actions" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#65518F;" target="studentaction" value="طالب / مدير">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="actions" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#65518F;" target="registrar" value="موظف التسجيل">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="studentaction" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#65518F;" target="download" value="تنزيل">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="registrar" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#65518F;" target="retry" value="إن ظهرت">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

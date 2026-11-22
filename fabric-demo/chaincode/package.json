@@ -1,0 +1,16 @@
+{
+  "name": "verixa-certificate-chaincode",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "node --check index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "fabric-contract-api": "^2.5.8"
+  }
+}

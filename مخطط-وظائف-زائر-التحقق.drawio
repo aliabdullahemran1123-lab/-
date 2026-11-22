@@ -1,0 +1,22 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="verixa-bfd-verifier" name="وظائف زائر التحقق">
+    <mxGraphModel dx="1300" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="مخطط الوظائف — زائر التحقق العام" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=26;fontStyle=1;fontColor=#241953;" vertex="1" parent="1"><mxGeometry x="350" y="18" width="600" height="48" as="geometry"/></mxCell>
+        <mxCell id="system" value="&lt;b&gt;نظام VERIXA&lt;/b&gt;&lt;br&gt;التحقق العام من الشهادات" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#65518F;strokeColor=#53417E;fontColor=#FFFFFF;fontSize=20;" vertex="1" parent="1"><mxGeometry x="465" y="110" width="370" height="90" as="geometry"/></mxCell>
+        <mxCell id="actor" value="زائر التحقق&lt;br&gt;(دون تسجيل دخول)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#241953;fontSize=18;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="70" y="400" width="220" height="95" as="geometry"/></mxCell>
+        <mxCell id="lookup" value="بدء الاستعلام&lt;br&gt;• إدخال رقم الشهادة&lt;br&gt;• أو فتح رابط QR" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F0EBF8;strokeColor=#9C84C4;fontColor=#241953;fontSize=16;spacing=12;" vertex="1" parent="1"><mxGeometry x="380" y="285" width="260" height="145" as="geometry"/></mxCell>
+        <mxCell id="status" value="استعراض نتيجة البحث&lt;br&gt;• غير موجودة&lt;br&gt;• بانتظار التوثيق&lt;br&gt;• موثقة / ملغاة إذا كانت الحالة مسجلة" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F7F5FC;strokeColor=#CBBBDC;fontColor=#393446;fontSize=16;spacing=12;" vertex="1" parent="1"><mxGeometry x="715" y="285" width="300" height="170" as="geometry"/></mxCell>
+        <mxCell id="integrity" value="فحص سلامة الشهادة الموثقة&lt;br&gt;• قراءة PDF الخاص&lt;br&gt;• حساب SHA-256&lt;br&gt;• مقارنة البصمة المسجلة" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EDF4EF;strokeColor=#83B69A;fontColor=#426A50;fontSize=16;spacing=12;" vertex="1" parent="1"><mxGeometry x="715" y="555" width="300" height="165" as="geometry"/></mxCell>
+        <mxCell id="result" value="عرض النتيجة&lt;br&gt;• الشهادة صالحة إذا تطابقت البصمة&lt;br&gt;• خطأ سلامة عند اختلافها أو غياب الملف" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F3EFF8;strokeColor=#9C84C4;fontColor=#59477A;fontSize=16;spacing=12;" vertex="1" parent="1"><mxGeometry x="380" y="565" width="260" height="155" as="geometry"/></mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="system" target="lookup" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#9C84C4;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="system" target="status" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#9C84C4;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="status" target="integrity" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#9C84C4;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="integrity" target="result" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#9C84C4;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="actor" target="lookup" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#65518F;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="note" value="التحقق لا ينشئ سجلًا في قاعدة البيانات. لا يُفحص PDF إلا للشهادة الموثقة؛ ولا تعرض حالة «ملغاة» إلا إذا كانت مسجلة في النظام." style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#526179;" vertex="1" parent="1"><mxGeometry x="240" y="770" width="850" height="55" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

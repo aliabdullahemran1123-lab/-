@@ -1,0 +1,95 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="verixa-context" name="مخطط السياق">
+    <mxGraphModel dx="1270" dy="874" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="student" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F7F5FC;strokeColor=#9C84C4;fontColor=#241953;fontSize=17;fontStyle=1;" value="الطالب" vertex="1">
+          <mxGeometry height="80" width="220" x="90" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="staff" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F7F5FC;strokeColor=#9C84C4;fontColor=#241953;fontSize=17;fontStyle=1;" value="موظف التسجيل / المدير" vertex="1">
+          <mxGeometry height="80" width="230" x="1090" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="visitor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F7F5FC;strokeColor=#9C84C4;fontColor=#241953;fontSize=17;fontStyle=1;" value="زائر التحقق" vertex="1">
+          <mxGeometry height="80" width="220" x="90" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="fabric" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#EDF4EF;strokeColor=#83B69A;fontColor=#426A50;fontSize=17;fontStyle=1;" value="بوابة Fabric الداخلية&#xa;(خدمة خارجية)" vertex="1">
+          <mxGeometry height="90" width="230" x="1090" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" edge="1" parent="1" source="student" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#65518F;fontColor=#59477A;fontSize=13;labelBackgroundColor=#FFFFFF;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="qMl0Iu--mIkas0NJGw-n-1" value="بيانات التسجيل والدخول&#xa;وطلب عرض الشهادات">
+          <mxGeometry relative="1" x="0.0623" as="geometry">
+            <Array as="points">
+              <mxPoint x="662.5" y="270" />
+            </Array>
+            <mxPoint x="700" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s2" edge="1" parent="1" source="qMl0Iu--mIkas0NJGw-n-1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#65518F;fontColor=#59477A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.341;exitY=0.007;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" target="student" value="نتيجة التسجيل والدخول&#xa;والشهادات المرتبطة">
+          <mxGeometry relative="1" x="0.3313" as="geometry">
+            <Array as="points">
+              <mxPoint x="681.1" y="435" />
+              <mxPoint x="680" y="435" />
+              <mxPoint x="680" y="225" />
+            </Array>
+            <mxPoint x="500" y="430" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="st1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#65518F;fontColor=#59477A;fontSize=13;labelBackgroundColor=#FFFFFF;" value="بيانات الطالب والمؤهل&#xa;وملف مصدر اختياري وطلبات الإصدار/إعادة المحاولة">
+          <mxGeometry relative="1" x="-0.0454" as="geometry">
+            <Array as="points">
+              <mxPoint x="1090" y="270" />
+              <mxPoint x="720" y="270" />
+              <mxPoint x="720" y="359.1" />
+            </Array>
+            <mxPoint x="1090" y="260" as="sourcePoint" />
+            <mxPoint x="760" y="359.1454718724749" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="st2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#65518F;fontColor=#59477A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0.566;exitY=0.05;exitDx=0;exitDy=0;entryX=-0.037;entryY=0.297;entryDx=0;entryDy=0;entryPerimeter=0;" target="staff" value="نتيجة الإدخال وحالة الشهادة&#xa;وصفحة عرضها">
+          <mxGeometry relative="1" x="-0.0452" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="230" />
+              <mxPoint x="1081.5" y="230" />
+            </Array>
+            <mxPoint x="699.9999999999997" y="350" as="sourcePoint" />
+            <mxPoint x="1059.6" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v1" edge="1" parent="1" source="visitor" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#65518F;fontColor=#59477A;fontSize=13;labelBackgroundColor=#FFFFFF;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="qMl0Iu--mIkas0NJGw-n-1" value="رقم الشهادة أو طلب من رابط QR">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="200" y="392.5" />
+            </Array>
+            <mxPoint x="700" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v2" edge="1" parent="1" source="qMl0Iu--mIkas0NJGw-n-1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#65518F;fontColor=#59477A;fontSize=13;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.75;exitDx=0;exitDy=0;" value="النتيجة: غير موجودة / معلقة / ملغاة / صالحة / خطأ سلامة">
+          <mxGeometry relative="1" x="-0.1864" y="2" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="500" y="480" as="sourcePoint" />
+            <mxPoint x="260" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="1" source="qMl0Iu--mIkas0NJGw-n-1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#83B69A;fontColor=#426A50;fontSize=13;labelBackgroundColor=#FFFFFF;entryX=0.75;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;" target="fabric" value="رقم الشهادة والبصمة وبيانات المؤهل اللازمة للتوثيق">
+          <mxGeometry relative="1" x="-0.0476" as="geometry">
+            <mxPoint x="900" y="450" as="sourcePoint" />
+            <mxPoint x="1205" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="1" source="fabric" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;strokeColor=#83B69A;fontColor=#426A50;fontSize=13;labelBackgroundColor=#FFFFFF;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" target="qMl0Iu--mIkas0NJGw-n-1" value="حالة المعاملة ومعرّفها ورقم الشهادة والبصمة المعادة">
+          <mxGeometry relative="1" x="0.3254" as="geometry">
+            <Array as="points">
+              <mxPoint x="1205" y="470" />
+              <mxPoint x="850" y="470" />
+              <mxPoint x="850" y="477.5" />
+            </Array>
+            <mxPoint x="700" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="qMl0Iu--mIkas0NJGw-n-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=light-dark(#f7f5fc, #ffa7ff);fontColor=#ffffff;strokeColor=#3700CC;" value="&#xa;&lt;span style=&quot;color: rgb(36, 25, 83); font-family: Helvetica; font-size: 20px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 700; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;&quot;&gt;نظام VERIXA&lt;/span&gt;&lt;br style=&quot;forced-color-adjust: none; color: rgb(36, 25, 83); font-family: Helvetica; font-size: 20px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 700; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;&quot;&gt;&lt;span style=&quot;color: rgb(36, 25, 83); font-family: Helvetica; font-size: 20px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 700; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(236, 236, 236); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;&quot;&gt;تسجيل المستخدمين وإدارة الشهادات والتحقق منها&lt;/span&gt;&#xa;&#xa;" vertex="1">
+          <mxGeometry height="170" width="210" x="610" y="350" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,24 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="verixa-bfd-staff" name="وظائف موظف الجامعة">
+    <mxGraphModel dx="1300" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="مخطط الوظائف — موظف التسجيل والمدير" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=26;fontStyle=1;fontColor=#241953;" vertex="1" parent="1"><mxGeometry x="300" y="18" width="700" height="48" as="geometry"/></mxCell>
+        <mxCell id="system" value="&lt;b&gt;نظام VERIXA&lt;/b&gt;&lt;br&gt;وظائف موظف الجامعة المخوّل" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#65518F;strokeColor=#53417E;fontColor=#FFFFFF;fontSize=20;" vertex="1" parent="1"><mxGeometry x="470" y="110" width="360" height="90" as="geometry"/></mxCell>
+        <mxCell id="actor" value="موظف التسجيل&lt;br&gt;أو المدير" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontColor=#241953;fontSize=18;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="60" y="400" width="200" height="90" as="geometry"/></mxCell>
+        <mxCell id="dashboard" value="إدارة الجلسة ولوحة الجامعة&lt;br&gt;• تسجيل الدخول والخروج&lt;br&gt;• عرض الإحصاءات والشهادات&lt;br&gt;• البحث والتصفية" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F0EBF8;strokeColor=#9C84C4;fontColor=#241953;fontSize=16;spacing=12;" vertex="1" parent="1"><mxGeometry x="350" y="285" width="300" height="160" as="geometry"/></mxCell>
+        <mxCell id="issue" value="إصدار الشهادة&lt;br&gt;• إدخال بيانات الخريج والمؤهل&lt;br&gt;• توليد PDF و QR&lt;br&gt;• حفظ الملف وحساب SHA-256" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F3EFF8;strokeColor=#9C84C4;fontColor=#59477A;fontSize=16;spacing=12;" vertex="1" parent="1"><mxGeometry x="720" y="285" width="310" height="170" as="geometry"/></mxCell>
+        <mxCell id="anchor" value="طلب توثيق الشهادة&lt;br&gt;• إرسال بياناتها إلى بوابة Fabric&lt;br&gt;• التحقق من الرد وتحديث الحالة&lt;br&gt;• تسجيل أحداث الإصدار والتوثيق" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EDF4EF;strokeColor=#83B69A;fontColor=#426A50;fontSize=16;spacing=12;" vertex="1" parent="1"><mxGeometry x="720" y="545" width="310" height="175" as="geometry"/></mxCell>
+        <mxCell id="retry" value="إعادة محاولة التوثيق&lt;br&gt;• اختيار شهادة معلّقة&lt;br&gt;• إرسال طلب جديد يدويًا" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F7F5FC;strokeColor=#CBBBDC;fontColor=#393446;fontSize=16;spacing=12;" vertex="1" parent="1"><mxGeometry x="350" y="555" width="300" height="135" as="geometry"/></mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="system" target="dashboard" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#9C84C4;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="system" target="issue" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#9C84C4;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="issue" target="anchor" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#9C84C4;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="actor" target="dashboard" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#65518F;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="actor" target="issue" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#65518F;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="actor" target="retry" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#65518F;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="retry" target="anchor" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=none;strokeColor=#9C84C4;strokeWidth=2;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="note" value="تعتمد الشهادة فقط عند ورود رد مؤكد ومطابق من البوابة. عند غيابها أو فشل التحقق من الرد تبقى الحالة pending_verification. لا يتضمن النطاق الحالي تعديل الشهادات أو إلغاءها من الواجهة." style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=14;fontColor=#526179;" vertex="1" parent="1"><mxGeometry x="230" y="770" width="1000" height="55" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

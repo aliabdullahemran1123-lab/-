@@ -1,0 +1,81 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="student-registration" name="تسجيل الطالب دون تأكيد البريد">
+    <mxGraphModel dx="2272" dy="995" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=23;fontStyle=1;fontColor=#241953;" value="خوارزمية تسجيل الطالب" vertex="1">
+          <mxGeometry height="46" width="687" x="70" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#605873;" value="إنشاء الحساب وربطه بالشهادات المطابقة ثم الدخول مباشرة دون تأكيد البريد الإلكتروني" vertex="1">
+          <mxGeometry height="38" width="677" x="75" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EDF4EF;strokeColor=#83B69A;fontSize=15;fontStyle=1;" value="بداية" vertex="1">
+          <mxGeometry height="54" width="170" x="328" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="input" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#F3EFF8;strokeColor=#CBBBDC;fontSize=15;" value="إدخال الاسم والرقم الأكاديمي وسنة الالتحاق&#xa;والبريد وكلمة المرور وتأكيدها والموافقة" vertex="1">
+          <mxGeometry height="76" width="420" x="203" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="valid" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F3EFF8;strokeColor=#CBBBDC;fontSize=14;" value="هل الحقول صحيحة&#xa;والبريد والرقم غير مستخدمين؟" vertex="1">
+          <mxGeometry height="116" width="200" x="313" y="337" as="geometry" />
+        </mxCell>
+        <mxCell id="invalid" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FBF3E8;strokeColor=#F0DFC8;fontSize=14;" value="عرض أخطاء التحقق&#xa;والعودة لتصحيح المدخلات" vertex="1">
+          <mxGeometry height="76" width="190" x="48" y="355" as="geometry" />
+        </mxCell>
+        <mxCell id="create" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F0EBF8;strokeColor=#9C84C4;fontSize=15;" value="إنشاء حساب جديد بالدور student&#xa;مع تشفير كلمة المرور" vertex="1">
+          <mxGeometry height="70" width="310" x="258" y="498" as="geometry" />
+        </mxCell>
+        <mxCell id="lookup" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F0EBF8;strokeColor=#9C84C4;fontSize=15;" value="البحث عن شهادات غير مرتبطة&#xa;بنفس الرقم الأكاديمي والبريد" vertex="1">
+          <mxGeometry height="70" width="310" x="258" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="link" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EDF4EF;strokeColor=#83B69A;fontSize=15;" value="ربط الشهادات المطابقة بالحساب&#xa;وتسجيل حدث الربط" vertex="1">
+          <mxGeometry height="70" width="310" x="258" y="732" as="geometry" />
+        </mxCell>
+        <mxCell id="login" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#F0EBF8;strokeColor=#9C84C4;fontSize=15;" value="تسجيل دخول الطالب&#xa;وإنشاء جلسة آمنة" vertex="1">
+          <mxGeometry height="70" width="310" x="258" y="849" as="geometry" />
+        </mxCell>
+        <mxCell id="portal" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#EDF4EF;strokeColor=#83B69A;fontSize=15;fontStyle=1;" value="فتح بوابة الطالب وشهاداته المرتبطة" vertex="1">
+          <mxGeometry height="64" width="310" x="258" y="966" as="geometry" />
+        </mxCell>
+        <mxCell id="end" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EDF4EF;strokeColor=#83B69A;fontSize=15;fontStyle=1;" value="نهاية" vertex="1">
+          <mxGeometry height="54" width="170" x="328" y="1075" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="input">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" edge="1" parent="1" source="input" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="valid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" edge="1" parent="1" source="valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="invalid" value="لا">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" edge="1" parent="1" source="invalid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="input" value="صحّح البيانات">
+          <mxGeometry relative="1" x="0.1553" as="geometry">
+            <Array as="points">
+              <mxPoint y="393" />
+              <mxPoint y="270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a5" edge="1" parent="1" source="valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="create" value="نعم">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a6" edge="1" parent="1" source="create" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="lookup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a7" edge="1" parent="1" source="lookup" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="link">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a8" edge="1" parent="1" source="link" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a9" edge="1" parent="1" source="login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="portal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a10" edge="1" parent="1" source="portal" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
