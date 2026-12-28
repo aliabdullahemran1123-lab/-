@@ -3,7 +3,7 @@
 namespace App\Services;
 
 use App\Models\Certificate;
-use Barryvdh\DomPDF\Facade\Pdf;
+use Mpdf\Mpdf;
 use Endroid\QrCode\Encoding\Encoding;
 use Endroid\QrCode\ErrorCorrectionLevel;
 use Endroid\QrCode\QrCode;
@@ -35,12 +35,31 @@ class CertificateDocumentService
      */
     public function generate(Certificate $certificate): string
     {
-        $pdf = Pdf::loadView('certificates.pdf', [
+        $tempDirectory = storage_path('app/private/mpdf');
+        if (! is_dir($tempDirectory)) {
+            mkdir($tempDirectory, 0755, true);
+        }
+
+        $pdf = new Mpdf([
+            'mode' => 'utf-8',
+            'format' => 'A4-L',
+            'orientation' => 'L',
+            'default_font' => 'dejavusans',
+            'tempDir' => $tempDirectory,
+            'autoScriptToLang' => true,
+            'autoLangToFont' => true,
+            'useAdobeCJK' => false,
+            'autoArabic' => true,
+        ]);
+
+        $html = view('certificates.pdf', [
             'certificate' => $certificate,
             'qrSvg' => $this->verificationQr($certificate),
-        ])->setPaper('a4', 'landscape');
+        ])->render();
 
-        $contents = $pdf->output();
+        $pdf->SetDirectionality('rtl');
+        $pdf->WriteHTML($html);
+        $contents = $pdf->Output('', 'S');
         /** مسار الملف الناتج المحفوظ داخل التخزين المحلي. */
         $path = 'certificates/issued/'.$certificate->certificate_number.'.pdf';
         Storage::disk('local')->put($path, $contents);

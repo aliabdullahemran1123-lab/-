@@ -6,6 +6,9 @@
 {{-- نموذج تسجيل الطالب مع إعادة القيم والتنبيهات بعد الإرسال. --}}
 <div class="workflow-page">
     <a class="back-link" href="{{ route('home') }}"><span>→</span> العودة إلى لوحة الجامعة</a>
+    <div class="student-page-actions">
+        <a class="secondary-button" href="{{ route('students.index') }}">عرض جميع الطلاب</a>
+    </div>
     <header class="workflow-heading">
         <div>
             <div class="section-overline">إدارة الطلاب <span>· حساب جديد</span></div>
@@ -45,12 +48,7 @@
                 <label class="field-label">البريد الجامعي
                     <span class="field-wrap"><span class="field-icon">@</span><input name="email" type="email" value="{{ old('email') }}" autocomplete="email" placeholder="student@msu.edu.ye" required></span>
                 </label>
-                <label class="field-label">كلمة مرور مؤقتة
-                    <span class="field-wrap"><span class="field-icon">⌑</span><input name="password" type="password" autocomplete="new-password" minlength="8" required></span>
-                </label>
-                <label class="field-label">تأكيد كلمة المرور
-                    <span class="field-wrap"><span class="field-icon">⌑</span><input name="password_confirmation" type="password" autocomplete="new-password" minlength="8" required></span>
-                </label>
+                <div class="form-feedback">كلمة المرور تُنشأ تلقائيًا لتساوي الرقم الأكاديمي، ويمكن للطالب تغييرها لاحقًا عند توفر ميزة تغيير كلمة المرور.</div>
                 <button class="auth-submit" type="submit">إنشاء حساب الطالب <span>←</span></button>
             </form>
         </section>

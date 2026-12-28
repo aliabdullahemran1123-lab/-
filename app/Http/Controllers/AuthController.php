@@ -66,7 +66,6 @@ class AuthController extends Controller
             'student_number' => ['required', 'string', 'max:50', 'unique:users,student_number'],
             'enrollment_year' => ['required', 'integer', 'between:1990,'.now()->year],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
             'consent' => ['accepted'],
         ]);
 
@@ -75,7 +74,7 @@ class AuthController extends Controller
             'student_number' => $data['student_number'],
             'enrollment_year' => $data['enrollment_year'],
             'email' => $data['email'],
-            'password' => $data['password'],
+            'password' => $data['student_number'],
             'role' => 'student',
         ]);
 
@@ -110,6 +109,20 @@ class AuthController extends Controller
     }
 
     /**
+     * يعرض قائمة حسابات الطلاب المسجلة للموظفين المخولين.
+     */
+    public function indexStudents(): View
+    {
+        $students = User::query()
+            ->where('role', 'student')
+            ->withCount('certificates')
+            ->orderBy('name')
+            ->get();
+
+        return view('students.index', compact('students'));
+    }
+
+    /**
      * ينشئ حساب الطالب نيابةً عنه ويربط الشهادات المطابقة.
      */
     public function registerStudentByStaff(Request $request): RedirectResponse
@@ -119,7 +132,6 @@ class AuthController extends Controller
             'student_number' => ['required', 'string', 'max:50', 'unique:users,student_number'],
             'enrollment_year' => ['required', 'integer', 'between:1990,'.now()->year],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
         $user = User::create([
@@ -127,7 +139,7 @@ class AuthController extends Controller
             'student_number' => $data['student_number'],
             'enrollment_year' => $data['enrollment_year'],
             'email' => $data['email'],
-            'password' => $data['password'],
+            'password' => $data['student_number'],
             'role' => 'student',
         ]);
 

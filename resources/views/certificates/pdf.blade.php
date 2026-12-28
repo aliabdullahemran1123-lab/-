@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <style>
         @page { margin: 28px; }
-        body { font-family: DejaVu Sans, sans-serif; color: #242033; text-align: center; }
+        body { direction: rtl; font-family: dejavusans, sans-serif; color: #242033; text-align: center; }
         .frame { border: 2px solid #8e77b7; padding: 34px 46px; height: 455px; position: relative; }
         .university { color: #5f4c82; font-size: 15px; }
         .english { color: #858091; font-size: 9px; direction: ltr; margin-top: 5px; }
@@ -36,7 +36,7 @@
         <div class="degree">{{ $certificate->degree }} في {{ $certificate->major }}</div>
         <div class="meta">{{ $certificate->faculty }} | تاريخ التخرج: {{ $certificate->graduation_date->format('d/m/Y') }}</div>
         <div class="meta">التقدير: {{ $certificate->honors }}@if ($certificate->gpa) | المعدل: {{ $certificate->gpa }}@endif</div>
-        <div class="signature">عميد القبول والتسجيل</div>
+        <div class="signature">مسجّل الجامعة<br>{{ $certificate->issuer?->name ?? 'غير محدد' }}</div>
         <div class="qr">{!! $qrSvg !!}</div>
     </main>
 </body>

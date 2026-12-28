@@ -25,7 +25,7 @@ class Certificate extends Model
         'source_file_path',
         'file_hash',
         'status',
-        'fabric_transaction_id',
+        'blockchain_transaction_id',
         'issued_at',
     ];
 
@@ -65,5 +65,15 @@ class Certificate extends Model
     public function events(): HasMany
     {
         return $this->hasMany(CertificateEvent::class);
+    }
+
+    public function paymentRecord(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(CertificatePaymentRecord::class);
+    }
+
+    public function accessEvents(): HasMany
+    {
+        return $this->hasMany(CertificateAccessEvent::class);
     }
 }

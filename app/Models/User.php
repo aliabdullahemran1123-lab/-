@@ -57,4 +57,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Certificate::class);
     }
+
+    public function paymentAttempts()
+    {
+        return $this->hasMany(CertificatePaymentAttempt::class);
+    }
 }

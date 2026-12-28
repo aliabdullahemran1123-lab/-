@@ -7,20 +7,15 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
-class FabricCertificateAnchor
+class LocalEvmCertificateAnchor
 {
     /**
-     * يرسل بيانات الشهادة إلى Fabric ويحدّث حالتها عند تأكيد التسجيل.
-     *
-     * @param  Certificate  $certificate  الشهادة المراد توثيقها
-     * @param  int  $actorId  معرّف المستخدم الذي بدأ التوثيق
-     * @return bool نجاح التوثيق على الشبكة
+     * يرسل رقم الشهادة وبصمتها إلى بوابة EVM المحلية ويعتمدها بعد تأكيد المعاملة.
      */
     public function anchor(Certificate $certificate, int $actorId): bool
     {
-        /** إعدادات الاتصال بخدمة Fabric. */
-        $endpoint = config('services.fabric.endpoint');
-        $token = config('services.fabric.token');
+        $endpoint = config('services.evm.endpoint');
+        $token = config('services.evm.token');
 
         if (! is_string($endpoint) || $endpoint === '' || ! is_string($token) || $token === '') {
             return false;
@@ -29,17 +24,12 @@ class FabricCertificateAnchor
         try {
             $response = Http::acceptJson()
                 ->withToken($token)
-                ->timeout(config('services.fabric.timeout', 8))
+                ->timeout(config('services.evm.timeout', 8))
                 ->post(rtrim($endpoint, '/').'/certificates', [
                     'certificate_number' => $certificate->certificate_number,
                     'file_hash' => $certificate->file_hash,
-                    'degree' => $certificate->degree,
-                    'faculty' => $certificate->faculty,
-                    'major' => $certificate->major,
-                    'graduation_date' => $certificate->graduation_date->toDateString(),
                 ]);
 
-            /** لا يُعتمد الرد إلا إذا أكد حالة الالتزام وطابق بيانات الشهادة. */
             $transactionId = $response->json('transaction_id');
             $committed = $response->successful()
                 && $response->json('status') === 'committed'
@@ -52,19 +42,27 @@ class FabricCertificateAnchor
                 return false;
             }
 
+            $details = ['transaction_id' => $transactionId];
+            foreach (['network', 'chain_id', 'block_number', 'contract_address', 'anchored_at'] as $key) {
+                $value = $response->json($key);
+                if (is_string($value) || is_int($value)) {
+                    $details[$key] = $value;
+                }
+            }
+
             $certificate->update([
                 'status' => 'verified',
-                'fabric_transaction_id' => $transactionId,
+                'blockchain_transaction_id' => $transactionId,
             ]);
             $certificate->events()->create([
                 'actor_id' => $actorId,
-                'event' => 'anchored_to_fabric',
-                'details' => ['transaction_id' => $transactionId],
+                'event' => 'anchored_to_local_evm',
+                'details' => $details,
             ]);
 
             return true;
         } catch (Throwable $exception) {
-            Log::warning('Fabric certificate anchoring failed.', [
+            Log::warning('Local EVM certificate anchoring failed.', [
                 'certificate_id' => $certificate->id,
                 'exception' => $exception::class,
             ]);

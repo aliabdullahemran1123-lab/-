@@ -13,70 +13,102 @@ class DemoAccountsSeeder extends Seeder
 {
     public function run(CertificateDocumentService $documents): void
     {
-        // حصر الحسابات والبيانات التجريبية ببيئة التطوير المحلية.
+        // حصر حسابات البيانات المعروضة ببيئة التطوير المحلية.
         if (! app()->environment('local')) {
             throw new RuntimeException('Demo accounts can only be seeded in the local environment.');
         }
 
         // تجهيز حسابي الإدارة والتسجيل اللذين يرتبط بهما إصدار الشهادات.
-        $admin = User::updateOrCreate(
+        User::updateOrCreate(
             ['email' => 'admin@verixa.test'],
             [
-                'name' => 'مدير النظام التجريبي',
-                'password' => 'AdminDemo2026!',
+                'name' => 'مدير النظام',
+                'password' => 'Admin2026!',
                 'role' => 'admin',
             ]
         );
 
-        User::updateOrCreate(
+        $registrar = User::updateOrCreate(
             ['email' => 'registrar@verixa.test'],
             [
-                'name' => 'موظف التسجيل التجريبي',
-                'password' => 'UniversityDemo2026!',
+                'name' => 'عادل الحاج',
+                'password' => 'University2026!',
                 'role' => 'registrar',
             ]
         );
 
-        // عينات طلاب وبيانات أكاديمية لتجربة دورة إصدار الشهادة.
+        // عينات طلاب وبيانات أكاديمية مطابقة لواجهات VERIXA المعروضة.
         $students = [
             [
-                'name' => 'أحمد محمد علي',
-                'student_number' => '2022-10001',
-                'enrollment_year' => 2022,
-                'email' => 'student@verixa.test',
-                'password' => 'StudentDemo2026!',
+                'name' => 'نورة عبدالسلام',
+                'student_number' => '2021-10428',
+                'enrollment_year' => 2021,
+                'email' => 'noura@msu.edu.ye',
+                'password' => '2021-10428',
                 'degree' => 'بكالوريوس',
-                'faculty' => 'كلية العلوم الإدارية والإنسانية',
-                'major' => 'نظم معلومات إدارية',
-                'gpa' => '3.75',
-                'graduation_date' => '2026-06-15',
+                'faculty' => 'كلية الحاسوب وتقنية المعلومات',
+                'major' => 'علوم الحاسوب',
+                'gpa' => '3.82',
+                'graduation_date' => '2026-10-28',
                 'honors' => 'ممتاز',
             ],
             [
-                'name' => 'سارة خالد عبدالله',
-                'student_number' => '2021-10002',
-                'enrollment_year' => 2021,
-                'email' => 'student2@verixa.test',
-                'password' => 'StudentDemo2026!',
+                'name' => 'عمر يحيى',
+                'student_number' => '2020-08731',
+                'enrollment_year' => 2020,
+                'email' => 'omar@msu.edu.ye',
+                'password' => '2020-08731',
                 'degree' => 'بكالوريوس',
-                'faculty' => 'كلية الحاسوب وتقنية المعلومات',
-                'major' => 'تقنية المعلومات',
-                'gpa' => '3.42',
-                'graduation_date' => '2026-07-01',
+                'faculty' => 'كلية العلوم الإدارية',
+                'major' => 'إدارة الأعمال',
+                'gpa' => '3.40',
+                'graduation_date' => '2026-10-16',
                 'honors' => 'جيد جدًا',
             ],
             [
-                'name' => 'مريم صالح أحمد',
-                'student_number' => '2020-10003',
-                'enrollment_year' => 2020,
-                'email' => 'student3@verixa.test',
-                'password' => 'StudentDemo2026!',
-                'degree' => 'بكالوريوس',
-                'faculty' => 'كلية العلوم الإدارية والإنسانية',
-                'major' => 'إدارة أعمال',
-                'gpa' => '3.10',
-                'graduation_date' => '2026-08-10',
-                'honors' => 'جيد',
+                'name' => 'سارة محمد',
+                'student_number' => '2022-11506',
+                'enrollment_year' => 2022,
+                'email' => 'sara@msu.edu.ye',
+                'password' => '2022-11506',
+                'degree' => 'ماجستير',
+                'faculty' => 'كلية الحاسوب وتقنية المعلومات',
+                'major' => 'الأمن السيبراني',
+                'gpa' => '3.95',
+                'graduation_date' => '2026-11-12',
+                'honors' => 'ممتاز',
+            ],
+            [
+                'name' => 'أبرار محمد يحيى البرطي',
+                'student_number' => '2026-10429',
+                'enrollment_year' => 2026,
+                'email' => 'abrar@msu.edu.ye',
+                'password' => '2026-10429',
+                'degree' => null,
+            ],
+            [
+                'name' => 'أمة العزيز رشاد اليوسفي',
+                'student_number' => '2026-10430',
+                'enrollment_year' => 2026,
+                'email' => 'umati@msu.edu.ye',
+                'password' => '2026-10430',
+                'degree' => null,
+            ],
+            [
+                'name' => 'زولاء محمد منصور الصراري',
+                'student_number' => '2026-10431',
+                'enrollment_year' => 2026,
+                'email' => 'zulah@msu.edu.ye',
+                'password' => '2026-10431',
+                'degree' => null,
+            ],
+            [
+                'name' => 'مرام عبدالله مكرد القباطي',
+                'student_number' => '2026-10432',
+                'enrollment_year' => 2026,
+                'email' => 'maram@msu.edu.ye',
+                'password' => '2026-10432',
+                'degree' => null,
             ],
         ];
 
@@ -88,17 +120,21 @@ class DemoAccountsSeeder extends Seeder
                     'name' => $data['name'],
                     'student_number' => $data['student_number'],
                     'enrollment_year' => $data['enrollment_year'],
-                    'password' => $data['password'],
+                    'password' => $data['student_number'],
                     'role' => 'student',
                 ]
             );
+
+            if (! $data['degree']) {
+                continue;
+            }
 
             $certificateNumber = 'VX-2026-DEMO'.str_pad((string) ($index + 1), 4, '0', STR_PAD_LEFT);
             $certificate = Certificate::updateOrCreate(
                 ['certificate_number' => $certificateNumber],
                 [
                     'user_id' => $student->id,
-                    'issued_by' => $admin->id,
+                    'issued_by' => $registrar->id,
                     'student_name' => $student->name,
                     'student_number' => $student->student_number,
                     'student_email' => $student->email,
@@ -112,7 +148,7 @@ class DemoAccountsSeeder extends Seeder
                     'source_file_path' => null,
                     'file_hash' => str_repeat('0', 64),
                     'status' => 'pending_verification',
-                    'fabric_transaction_id' => null,
+                    'blockchain_transaction_id' => null,
                     'issued_at' => $data['graduation_date'],
                 ]
             );
@@ -137,8 +173,8 @@ class DemoAccountsSeeder extends Seeder
                 // تسجيل الإصدار مرة واحدة لتفادي تكرار الحدث عند إعادة البذر.
                 ['event' => 'issued'],
                 [
-                    'actor_id' => $admin->id,
-                    'details' => ['status' => 'pending_verification', 'source' => 'demo_seed'],
+                    'actor_id' => $registrar->id,
+                    'details' => ['status' => 'pending_verification', 'source' => 'ui_seed'],
                 ]
             );
         }

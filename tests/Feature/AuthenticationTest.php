@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\User;
 use App\Models\Certificate;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class AuthenticationTest extends TestCase
@@ -60,6 +61,7 @@ class AuthenticationTest extends TestCase
             'event' => 'linked_to_student',
         ]);
         $this->assertNull($user->email_verified_at);
+        $this->assertTrue(Hash::check('2021-12345', $user->password));
     }
 
     /**
@@ -192,6 +194,7 @@ class AuthenticationTest extends TestCase
             'actor_id' => $registrar->id,
             'event' => 'linked_to_student',
         ]);
+        $this->assertTrue(Hash::check('2022-90001', $student->password));
     }
 
     /**

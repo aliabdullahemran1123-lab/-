@@ -13,9 +13,9 @@
     <div class="form-feedback" role="alert">{{ $errors->first() }}</div>
 @endif
 {{-- email وpassword مرتبطان بالنموذج؛ fillAccount يملأ بيانات العرض وshowPassword يبدّل إخفاءها. --}}
-<form class="auth-form" method="POST" action="{{ route('login.store') }}" x-data="{ showPassword: false, email: @js(old('email', '')), password: '', fillAccount(role) { this.email = role === 'student' ? 'student@verixa.test' : 'registrar@verixa.test'; this.password = role === 'student' ? 'StudentDemo2026!' : 'UniversityDemo2026!'; } }">
+<form class="auth-form" method="POST" action="{{ route('login.store') }}" x-data="{ showPassword: false, email: @js(old('email', '')), password: '', fillAccount(role) { this.email = role === 'student' ? 'noura@msu.edu.ye' : 'registrar@verixa.test'; this.password = role === 'student' ? '2021-10428' : 'University2026!'; } }">
     @csrf
-    <div class="demo-account-actions" role="group" aria-label="تعبئة حساب للدخول">
+    <div class="quick-account-actions" role="group" aria-label="تعبئة حساب للدخول">
         <button type="button" @click="fillAccount('student')">حساب الطالب</button>
         <button type="button" @click="fillAccount('university')">حساب الجامعة</button>
     </div>

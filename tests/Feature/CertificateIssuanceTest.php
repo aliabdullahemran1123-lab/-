@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Certificate;
 use App\Models\User;
+use App\Http\Controllers\CertificatePaymentController;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Http\Client\Request as ClientRequest;
@@ -14,6 +15,28 @@ use Tests\TestCase;
 class CertificateIssuanceTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_certificate_submission_reports_each_missing_academic_field(): void
+    {
+        $registrar = User::factory()->create(['role' => 'registrar']);
+
+        $this->actingAs($registrar)
+            ->post(route('certificates.store'), [
+                'student_name' => 'طالب اختبار',
+                'student_number' => '2026-VALIDATION01',
+                'student_email' => 'validation@student.test',
+                'degree' => 'بكالوريوس',
+                'faculty' => '',
+                'major' => '',
+                'graduation_date' => '',
+                'honors' => 'ممتاز',
+            ])
+            ->assertSessionHasErrors([
+                'faculty',
+                'major',
+                'graduation_date',
+            ]);
+    }
 
     /**
      * يتحقق من الإصدار عبر اختيار طالب مسجل؛ النجاح يربط الشهادة ببيانات $student.
@@ -27,6 +50,7 @@ class CertificateIssuanceTest extends TestCase
             'name' => 'طالب مختار',
             'student_number' => '2023-77777',
             'email' => 'selected@student.test',
+            'enrollment_year' => 2023,
             'role' => 'student',
         ]);
         $registrar = User::factory()->create(['role' => 'registrar']);
@@ -35,7 +59,9 @@ class CertificateIssuanceTest extends TestCase
             ->get(route('certificates.create'))
             ->assertOk()
             ->assertSee($student->name)
-            ->assertSee($student->student_number);
+            ->assertSee($student->student_number)
+            ->assertSee('student-record-summary')
+            ->assertSee('enrollment_year');
 
         $response = $this->actingAs($registrar)->post(route('certificates.store'), [
             'student_id' => $student->id,
@@ -50,6 +76,12 @@ class CertificateIssuanceTest extends TestCase
         $certificate = Certificate::firstOrFail();
         $response->assertRedirect(route('certificates.show', $certificate->certificate_number));
         $this->assertSame($student->id, $certificate->user_id);
+        app(CertificatePaymentController::class)->ensureRecord($certificate)->update([
+            'status' => 'manual_unlocked',
+            'manual_unlocked_by' => $registrar->id,
+            'manual_unlocked_at' => now(),
+            'manual_unlock_reason' => 'اختبار تجريبي للعرض والتوزيع',
+        ]);
         $this->assertSame($student->name, $certificate->student_name);
         $this->assertSame($student->student_number, $certificate->student_number);
         $this->assertSame($student->email, $certificate->student_email);
@@ -62,6 +94,10 @@ class CertificateIssuanceTest extends TestCase
     public function test_registrar_can_issue_a_pdf_and_the_registered_student_can_view_it_without_email_verification(): void
     {
         Storage::fake('local');
+        config([
+            'services.evm.endpoint' => null,
+            'services.evm.token' => null,
+        ]);
 
         $student = User::factory()->create([
             'name' => 'طالب موثق',
@@ -87,6 +123,12 @@ class CertificateIssuanceTest extends TestCase
         $certificate = Certificate::firstOrFail();
         $response->assertRedirect(route('certificates.show', $certificate->certificate_number));
         $this->assertSame($student->id, $certificate->user_id);
+        app(CertificatePaymentController::class)->ensureRecord($certificate)->update([
+            'status' => 'manual_unlocked',
+            'manual_unlocked_by' => $registrar->id,
+            'manual_unlocked_at' => now(),
+            'manual_unlock_reason' => 'اختبار تجريبي لعرض التنزيل',
+        ]);
         $this->assertSame('pending_verification', $certificate->status);
         $this->assertDatabaseHas('certificate_events', [
             'certificate_id' => $certificate->id,
@@ -177,6 +219,12 @@ class CertificateIssuanceTest extends TestCase
 
         $this->assertSame('student', $student->fresh()->role);
         $this->assertSame($student->id, $certificate->user_id);
+        app(CertificatePaymentController::class)->ensureRecord($certificate)->update([
+            'status' => 'manual_unlocked',
+            'manual_unlocked_by' => $registrar->id,
+            'manual_unlocked_at' => now(),
+            'manual_unlock_reason' => 'اختبار صلاحية الطالب',
+        ]);
 
         $this->actingAs($student)
             ->get(route('certificates.show', $certificate->certificate_number))
@@ -187,19 +235,19 @@ class CertificateIssuanceTest extends TestCase
     }
 
     /**
-     * يتحقق من عدم اعتماد الشهادة عند اختلاف بصمة أو معرّف خدمة Fabric؛ تظل بانتظار التحقق.
+     * يتحقق من عدم اعتماد الشهادة عند اختلاف بصمة أو معرّف بوابة EVM؛ تظل بانتظار التحقق.
      * تحاكي Http::fake استجابة غير مطابقة، و$certificate هو السجل الناتج.
      */
-    public function test_certificate_is_not_verified_when_fabric_returns_a_mismatched_hash_or_id(): void
+    public function test_certificate_is_not_verified_when_evm_gateway_returns_a_mismatched_hash_or_id(): void
     {
         Storage::fake('local');
         config([
-            'services.fabric.endpoint' => 'https://fabric-gateway.example.test/api',
-            'services.fabric.token' => 'test-gateway-token',
+            'services.evm.endpoint' => 'https://evm-gateway.example.test/api',
+            'services.evm.token' => 'test-gateway-token',
         ]);
         $registrar = User::factory()->create(['role' => 'registrar']);
         Http::fake([
-            'fabric-gateway.example.test/api/certificates' => Http::response([
+            'evm-gateway.example.test/api/certificates' => Http::response([
                 'status' => 'committed',
                 'transaction_id' => 'tx-test-001',
                 'certificate_number' => 'VX-'.now()->format('Y').'-*',
@@ -219,29 +267,36 @@ class CertificateIssuanceTest extends TestCase
         ]);
 
         $certificate = Certificate::firstOrFail();
-        Http::assertSent(fn ($request) => $request->url() === 'https://fabric-gateway.example.test/api/certificates'
+        Http::assertSent(fn ($request) => $request->url() === 'https://evm-gateway.example.test/api/certificates'
             && $request['certificate_number'] === $certificate->certificate_number
-            && $request['file_hash'] === $certificate->file_hash);
+            && $request['file_hash'] === $certificate->file_hash
+            && ! array_key_exists('student_name', $request->data())
+            && ! array_key_exists('student_email', $request->data()));
         $this->assertSame('pending_verification', $certificate->fresh()->status);
-        $this->assertNull($certificate->fresh()->fabric_transaction_id);
+        $this->assertNull($certificate->fresh()->blockchain_transaction_id);
     }
 
     /**
-     * يتحقق من اعتماد الشهادة عند تطابق استجابة Fabric؛ النجاح يحفظ الحالة ومعرّف المعاملة.
+     * يتحقق من اعتماد الشهادة عند تطابق استجابة شبكة EVM؛ النجاح يحفظ الحالة ومعرّف المعاملة.
      * تستجيب Http::fake بقيم الطلب، و$certificate هو السجل الذي يجري فحصه.
      */
-    public function test_matching_fabric_commit_marks_certificate_verified_and_records_transaction(): void
+    public function test_matching_evm_commit_marks_certificate_verified_and_records_transaction(): void
     {
         Storage::fake('local');
         config([
-            'services.fabric.endpoint' => 'https://fabric-gateway.example.test/api',
-            'services.fabric.token' => 'test-gateway-token',
+            'services.evm.endpoint' => 'https://evm-gateway.example.test/api',
+            'services.evm.token' => 'test-gateway-token',
         ]);
         Http::fake(fn (ClientRequest $request) => Http::response([
             'status' => 'committed',
             'transaction_id' => 'tx-committed-001',
             'certificate_number' => $request['certificate_number'],
             'file_hash' => $request['file_hash'],
+            'network' => 'VERIXA Local EVM',
+            'chain_id' => 1337,
+            'block_number' => 42,
+            'contract_address' => '0x1234567890123456789012345678901234567890',
+            'anchored_at' => 1796856123,
         ], 201));
         $registrar = User::factory()->create(['role' => 'registrar']);
 
@@ -258,22 +313,35 @@ class CertificateIssuanceTest extends TestCase
 
         $certificate = Certificate::firstOrFail();
         $this->assertSame('verified', $certificate->status);
-        $this->assertSame('tx-committed-001', $certificate->fabric_transaction_id);
+        $this->assertSame('tx-committed-001', $certificate->blockchain_transaction_id);
         $this->assertDatabaseHas('certificate_events', [
             'certificate_id' => $certificate->id,
-            'event' => 'anchored_to_fabric',
+            'event' => 'anchored_to_local_evm',
         ]);
+
+        $this->get(route('certificates.show', $certificate->certificate_number))
+            ->assertOk()
+            ->assertSee('VERIXA Local EVM')
+            ->assertSee('tx-committed-001')
+            ->assertSee('1337')
+            ->assertSee('42')
+            ->assertSee('0x1234567890123456789012345678901234567890')
+            ->assertSee('وقت التسجيل')
+            ->assertSee('البصمة والتشفير')
+            ->assertSee('تشفير ملف PDF')
+            ->assertSee('غير مفعّل')
+            ->assertSee($registrar->name);
     }
 
     /**
-     * يتحقق من إعادة المحاولة عند غياب إعداد Fabric؛ الفشل لا يغيّر حالة الانتظار ويسجل الحدث.
+     * يتحقق من إعادة المحاولة عند غياب إعداد EVM؛ الفشل لا يغيّر حالة الانتظار ويسجل الحدث.
      * يمثل $certificate الشهادة و$registrar منفذ إعادة المحاولة.
      */
-    public function test_registrar_can_retry_fabric_anchor_without_falsely_changing_pending_status(): void
+    public function test_registrar_can_retry_evm_anchor_without_falsely_changing_pending_status(): void
     {
         config([
-            'services.fabric.endpoint' => null,
-            'services.fabric.token' => null,
+            'services.evm.endpoint' => null,
+            'services.evm.token' => null,
         ]);
         $registrar = User::factory()->create(['role' => 'registrar']);
         $certificate = Certificate::create([

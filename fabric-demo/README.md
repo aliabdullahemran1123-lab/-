@@ -8,7 +8,7 @@ This prototype stores only a certificate number and its SHA-256 file hash on the
 - Hyperledger Fabric samples and binaries. Follow the official Fabric test-network setup guide: <https://hyperledger-fabric.readthedocs.io/en/latest/test_network.html>.
 - Node.js 20 or newer.
 
-On Windows, install an Ubuntu WSL2 distribution and enable it in Docker Desktop's WSL integration settings. Run the Fabric network and gateway inside Ubuntu; the Laravel application can remain on Windows and use the forwarded `127.0.0.1:3000` port. Keep the samples checkout outside this project, for example at `~/fabric-samples`.
+On Windows, install an Ubuntu WSL2 distribution and enable it in Docker Desktop's WSL integration settings. Run the Fabric network and gateway inside Ubuntu. Keep the samples checkout outside this project, for example at `~/fabric-samples`. This is a separate Fabric prototype; the Laravel application uses the local EVM flow documented in `evm-demo/README.md`.
 
 The Fabric test network is for development only. Do not use its sample identities, certificates, or default network settings in production.
 
@@ -56,7 +56,7 @@ npm install
 npm start
 ```
 
-Set `FABRIC_GATEWAY_URL=http://127.0.0.1:3000/api` and the same `FABRIC_GATEWAY_TOKEN` in the Laravel `.env`, then clear cached configuration with `php artisan config:clear`.
+The gateway can be tested independently with `GET /api/certificates/{certificate_number}`. It is not connected to the Laravel app's local EVM configuration.
 
 The gateway reports a certificate as `committed` only after Fabric commits the transaction. Repeating an issue for the same certificate number fails instead of overwriting its original hash. `GET /api/certificates/{certificate_number}` reads the ledger record for manual testing.
 

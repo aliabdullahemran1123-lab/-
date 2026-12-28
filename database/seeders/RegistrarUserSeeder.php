@@ -22,7 +22,7 @@ class RegistrarUserSeeder extends Seeder
         User::updateOrCreate(
             ['email' => $email],
             [
-                'name' => env('VERIXA_REGISTRAR_NAME', 'مسؤول التسجيل'),
+                'name' => env('VERIXA_REGISTRAR_NAME', 'عادل الحاج'),
                 'password' => $password,
                 'role' => 'registrar',
             ]

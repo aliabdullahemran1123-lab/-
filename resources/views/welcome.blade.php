@@ -32,7 +32,11 @@
             </a>
             <a class="nav-link" href="{{ route('students.create') }}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M16 11h6"/></svg>
-                <span>إضافة طالب</span>
+                <span>الطلاب</span>
+            </a>
+            <a class="nav-link" href="{{ route('payments.settings') }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
+                <span>الرسوم والدفع</span>
             </a>
             <a class="nav-link" href="{{ route('verify.show') }}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11l2 2 4-4"/></svg>
@@ -158,8 +162,26 @@
                         <input type="search" placeholder="ابحث بالاسم أو الرقم الأكاديمي" x-model="search" aria-label="البحث في الشهادات">
                         <kbd>⌘ K</kbd>
                     </label>
+                    <div class="records-select-filters">
+                        <label class="records-select-filter">المؤهل
+                            <select x-model="degreeFilter" aria-label="تصفية حسب المؤهل">
+                                <option value="">كل المؤهلات</option>
+                                @foreach ($degreeOptions as $degree)
+                                    <option value="{{ $degree }}">{{ $degree }}</option>
+                                @endforeach
+                            </select>
+                        </label>
+                        <label class="records-select-filter">التخصص
+                            <select x-model="majorFilter" aria-label="تصفية حسب التخصص">
+                                <option value="">كل التخصصات</option>
+                                @foreach ($majorOptions as $major)
+                                    <option value="{{ $major }}">{{ $major }}</option>
+                                @endforeach
+                            </select>
+                        </label>
+                    </div>
                     <div class="filter-group" role="group" aria-label="تصفية حسب الحالة">
-                        <button type="button" :class="{ 'filter-active': filter === 'all' }" @click="filter = 'all'">الكل <span>{{ $totalCertificates }}</span></button>
+                        <button type="button" :class="{ 'filter-active': filter === 'all' }" @click="filter = 'all'">الكل <span>{{ $records->count() }}</span></button>
                         <button type="button" :class="{ 'filter-active': filter === 'verified' }" @click="filter = 'verified'">موثّقة</button>
                         <button type="button" :class="{ 'filter-active': filter === 'pending' }" @click="filter = 'pending'">معلّقة</button>
                     </div>
@@ -182,7 +204,7 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="table-foot"><span>يعرض <strong x-text="filteredRecords.length.toString().padStart(2, '0')"></strong> من {{ number_format($totalCertificates) }} شهادة</span><span class="table-foot-note">سجل الجامعة</span></div>
+                <div class="table-foot"><span>يعرض <strong x-text="filteredRecords.length.toString().padStart(2, '0')"></strong> من {{ $records->count() }} شهادة حديثة</span><span class="table-foot-note">سجل الجامعة</span></div>
             </section>
 
             <footer class="page-footer"><span>VERIXA <i>×</i> جامعة العلوم الحديثة</span><span>توثيق أكاديمي، بثقة رقمية.</span><span class="footer-version">سجل أكاديمي موثوق</span></footer>

@@ -13,6 +13,12 @@ class StudentController extends Controller
     {
         $student = request()->user();
         $certificates = $student->certificates()->latest('issued_at')->get();
+        foreach ($certificates as $certificate) {
+            if (! $certificate->paymentRecord) {
+                app(CertificatePaymentController::class)->ensureRecord($certificate);
+            }
+        }
+        $certificates->load('paymentRecord');
 
         return view('student.index', compact('student', 'certificates'));
     }

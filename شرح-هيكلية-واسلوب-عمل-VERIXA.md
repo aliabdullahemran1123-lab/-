@@ -240,7 +240,7 @@ VERIXA نظام ويب جامعي لتسجيل الطلاب وإصدار الش�
 - `source_file_path`: مسار ملف PDF المصدر الاختياري.
 - `file_hash`: بصمة SHA-256 للملف الصادر.
 - `status`: حالة الشهادة، مثل `pending_verification` أو `verified` أو `revoked`.
-- `fabric_transaction_id`: معرّف المعاملة الموثقة، إن نجح التوثيق.
+- `blockchain_transaction_id`: معرّف معاملة التوثيق، إن نجح التوثيق.
 - `issued_at`, `created_at`, `updated_at`: تواريخ الإصدار والتعديل.
 
 العلاقات:
@@ -371,11 +371,12 @@ VERIXA نظام ويب جامعي لتسجيل الطلاب وإصدار الش�
 
 رمز QR والشهادة لا يُستخدمان لتخزين بيانات شخصية داخل شبكة Fabric؛ الشبكة تستقبل رقم الشهادة والبصمة والبيانات الأكاديمية المحددة في طلب التوثيق.
 
-## 15. التوثيق عبر Fabric
+## 15. التوثيق التجريبي عبر EVM محلي
 
 خدمة التكامل:
 
-- [app/Services/FabricCertificateAnchor.php](./app/Services/FabricCertificateAnchor.php)
+- [app/Services/LocalEvmCertificateAnchor.php](./app/Services/LocalEvmCertificateAnchor.php)
+- [evm-demo](./evm-demo/README.md)
 
 إعدادات الاتصال:
 
@@ -383,18 +384,14 @@ VERIXA نظام ويب جامعي لتسجيل الطلاب وإصدار الش�
 
 المتغيرات البيئية المتوقعة:
 
-- `FABRIC_GATEWAY_URL`: عنوان بوابة الجامعة الداخلية.
-- `FABRIC_GATEWAY_TOKEN`: رمز مصادقة بوابة HTTP.
-- `FABRIC_GATEWAY_TIMEOUT`: مهلة الطلب بالثواني، والقيمة الافتراضية 8 ثوانٍ.
+- `BLOCKCHAIN_GATEWAY_URL`: عنوان بوابة EVM المحلية.
+- `BLOCKCHAIN_GATEWAY_TOKEN`: رمز مصادقة بوابة HTTP.
+- `BLOCKCHAIN_GATEWAY_TIMEOUT`: مهلة الطلب بالثواني، والقيمة الافتراضية 8 ثوانٍ.
 
-الطلب الذي يرسل للشبكة يحتوي على:
+الطلب الذي يرسل للشبكة يحتوي على أقل قدر من البيانات:
 
 - رقم الشهادة.
 - بصمة SHA-256.
-- الدرجة.
-- الكلية.
-- التخصص.
-- تاريخ التخرج.
 
 يتحقق Laravel من:
 
@@ -407,8 +404,8 @@ VERIXA نظام ويب جامعي لتسجيل الطلاب وإصدار الش�
 عند التطابق:
 
 - تتغير الحالة إلى `verified`.
-- يُحفظ معرّف المعاملة في `fabric_transaction_id`.
-- يُسجل حدث `anchored_to_fabric`.
+- يُحفظ معرّف المعاملة في `blockchain_transaction_id`.
+- يُسجل حدث `anchored_to_local_evm`.
 
 عند عدم توفر البوابة أو فشل الاستجابة:
 
@@ -416,7 +413,7 @@ VERIXA نظام ويب جامعي لتسجيل الطلاب وإصدار الش�
 - لا يُعتبر التسجيل موثّقًا.
 - يمكن إعادة المحاولة عبر دالة `anchor` في المتحكم.
 
-النموذج التطويري موجود في مجلد [fabric-demo](./fabric-demo)، ولا يعني تشغيله أن Laravel متصل فعليًا بشبكة Fabric حية. يلزم إعداد عقد الشبكة والبوابة والعضوية والهوية أولًا.
+يعمل نموذج EVM ضمن عملية Node.js محلية بلا Docker أو رسوم حقيقية. يحتفظ مجلد `evm-demo/data` بدفتر الشبكة وعنوان العقد والمحفظة التجريبية؛ حذفه يعيد ضبط السجل. النموذج محلي للاختبار فقط وليس شبكة عامة أو إعداد إنتاج.
 
 ## 16. بوابة الطالب
 
@@ -586,7 +583,7 @@ Laravel يحسب SHA-256 ويحدث السجل
         ↓
 يسجل حدث issued
         ↓
-FabricCertificateAnchor.anchor يحاول التوثيق عبر البوابة
+LocalEvmCertificateAnchor.anchor يحاول التوثيق عبر البوابة
         ↓
 نجاح مطابق: verified + transaction_id
 أو فشل: pending_verification + anchoring_pending

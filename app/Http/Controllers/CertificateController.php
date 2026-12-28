@@ -5,7 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Certificate;
 use App\Models\User;
 use App\Services\CertificateDocumentService;
-use App\Services\FabricCertificateAnchor;
+use App\Services\LocalEvmCertificateAnchor;
+use App\Http\Controllers\CertificatePaymentController;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -18,23 +19,29 @@ class CertificateController extends Controller
     /**
      * يعرض قائمة حسابات الطلاب لاختيار صاحب الشهادة.
      */
-    public function create(): View
+    public function create(Request $request): View
     {
         $students = User::query()
             ->where('role', 'student')
             ->orderBy('name')
             ->get(['id', 'name', 'student_number', 'email', 'enrollment_year']);
 
-        return view('certificates.create', compact('students'));
+        $selectedStudentId = $request->query('student_id');
+        if (! $students->contains('id', (int) $selectedStudentId)) {
+            $selectedStudentId = null;
+        }
+
+        return view('certificates.create', compact('students', 'selectedStudentId'));
     }
 
     /**
-     * يتحقق من المدخلات، وينشئ الشهادة وملفها، ثم يحاول توثيقها عبر Fabric.
+     * يتحقق من المدخلات، وينشئ الشهادة وملفها، ثم يحاول توثيقها على شبكة EVM المحلية.
      */
     public function store(
         Request $request,
         CertificateDocumentService $documents,
-        FabricCertificateAnchor $anchor
+        LocalEvmCertificateAnchor $anchor,
+        CertificatePaymentController $payments
     ): RedirectResponse
     {
         $data = $request->validate([
@@ -49,6 +56,20 @@ class CertificateController extends Controller
             'graduation_date' => ['required', 'date', 'before_or_equal:today'],
             'honors' => ['required', Rule::in(['ممتاز', 'جيد جدًا', 'جيد', 'مقبول'])],
             'certificate_file' => ['nullable', 'file', 'mimes:pdf', 'max:10240'],
+        ], [
+            'student_id.required' => 'اختر الطالب المسجل.',
+            'student_name.required_without' => 'الاسم الكامل مطلوب.',
+            'student_number.required_without' => 'الرقم الأكاديمي مطلوب.',
+            'student_email.required_without' => 'البريد الجامعي مطلوب.',
+            'degree.required' => 'الدرجة العلمية مطلوبة.',
+            'faculty.required' => 'الكلية مطلوبة.',
+            'major.required' => 'التخصص مطلوب.',
+            'gpa.between' => 'المعدل التراكمي يجب أن يكون بين 0 و 4.',
+            'graduation_date.required' => 'تاريخ التخرج مطلوب.',
+            'graduation_date.before_or_equal' => 'تاريخ التخرج يجب أن يكون اليوم أو قبل اليوم.',
+            'honors.required' => 'التقدير مطلوب.',
+            'certificate_file.mimes' => 'ملف الشهادة يجب أن يكون بصيغة PDF.',
+            'certificate_file.max' => 'حجم ملف الشهادة لا يتجاوز 10 ميغابايت.',
         ]);
 
         $file = $data['certificate_file'] ?? null;
@@ -91,7 +112,8 @@ class CertificateController extends Controller
             'event' => 'issued',
             'details' => ['status' => 'pending_verification'],
         ]);
-        /** نتيجة محاولة إرسال بيانات الشهادة إلى شبكة Fabric. */
+        $payments->ensureRecord($certificate);
+        /** نتيجة محاولة إرسال رقم الشهادة وبصمتها إلى شبكة EVM المحلية. */
         $anchored = $anchor->anchor($certificate, $request->user()->id);
         if (! $anchored) {
             $certificate->events()->create([
@@ -103,14 +125,14 @@ class CertificateController extends Controller
 
         return redirect()->route('certificates.show', $certificate->certificate_number)
             ->with('status', $anchored
-                ? 'تم إصدار الشهادة وتوثيقها على شبكة الجامعة.'
+                ? 'تم إصدار الشهادة وتوثيقها على شبكة EVM المحلية.'
                 : 'تم إصدار الشهادة. سجلها بانتظار التوثيق على الشبكة.');
     }
 
     /**
-     * يعيد محاولة توثيق شهادة ما زالت بانتظار التسجيل على Fabric.
+     * يعيد محاولة توثيق شهادة ما زالت بانتظار التسجيل على شبكة EVM المحلية.
      */
-    public function anchor(string $certificate, FabricCertificateAnchor $anchor): RedirectResponse
+    public function anchor(string $certificate, LocalEvmCertificateAnchor $anchor): RedirectResponse
     {
         $record = Certificate::where('certificate_number', $certificate)->firstOrFail();
         $anchored = $record->status === 'pending_verification'
@@ -124,14 +146,14 @@ class CertificateController extends Controller
         }
 
         return back()->with('status', $anchored
-            ? 'تم توثيق الشهادة على الشبكة.'
+            ? 'تم توثيق الشهادة على شبكة EVM المحلية.'
             : 'تعذر التوثيق الآن؛ بقيت الشهادة بانتظار التوثيق.');
     }
 
     /**
      * يعرض الشهادة للموظفين أو للطالب المرتبط بها فقط.
      */
-    public function show(string $certificate, CertificateDocumentService $documents): View
+    public function show(string $certificate, CertificateDocumentService $documents, CertificatePaymentController $payments): View
     {
         $record = Certificate::where('certificate_number', $certificate)->firstOrFail();
         $user = request()->user();
@@ -144,16 +166,38 @@ class CertificateController extends Controller
             403
         );
 
+        $paymentRecord = $payments->ensureRecord($record);
+        $unlocked = in_array($user->role, ['registrar', 'admin'], true) || $paymentRecord->isUnlocked();
+        $payments->recordViewAttempt(
+            $record,
+            $user?->getKey(),
+            $unlocked ? 'certificate_viewed' : 'certificate_view_blocked'
+        );
+
+        $blockchainEvent = $record->events()
+            ->where('event', 'anchored_to_local_evm')
+            ->latest('id')
+            ->first();
+        $blockchainDetails = $blockchainEvent?->details ?? [];
+        if (isset($blockchainDetails['anchored_at']) && is_numeric($blockchainDetails['anchored_at'])) {
+            $blockchainDetails['anchored_at'] = \Illuminate\Support\Carbon::createFromTimestamp(
+                (int) $blockchainDetails['anchored_at']
+            )->format('d/m/Y H:i');
+        }
+
         return view('certificates.show', [
             'certificate' => $record,
+            'blockchainDetails' => $blockchainDetails,
             'qrSvg' => $documents->verificationQr($record),
+            'paymentRecord' => $paymentRecord,
+            'certificateUnlocked' => $unlocked,
         ]);
     }
 
     /**
      * ينزّل ملف الشهادة بعد التحقق من صلاحية المستخدم ووجود الملف.
      */
-    public function download(string $certificate)
+    public function download(string $certificate, CertificatePaymentController $payments)
     {
         $record = Certificate::where('certificate_number', $certificate)->firstOrFail();
         $user = request()->user();
@@ -165,6 +209,14 @@ class CertificateController extends Controller
                 || ($user->role === 'student' && (int) $record->user_id === (int) $user->getKey())),
             403
         );
+
+        $paymentRecord = $payments->ensureRecord($record);
+        if ($user->role === 'student' && ! $paymentRecord->isUnlocked()) {
+            $payments->recordViewAttempt($record, $user->getKey(), 'certificate_download_blocked');
+            abort(402, 'Payment threshold has not been met.');
+        }
+
+        $payments->recordViewAttempt($record, $user->getKey(), 'certificate_downloaded');
 
         abort_unless(Storage::disk('local')->exists($record->file_path), 404);
 

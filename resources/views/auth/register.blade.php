@@ -12,8 +12,7 @@
 @if ($errors->any())
     <div class="form-feedback" role="alert">{{ $errors->first() }}</div>
 @endif
-{{-- حالة Alpine الوحيدة هنا تتحكم بإظهار كلمة المرور. --}}
-<form class="auth-form" method="POST" action="{{ route('register.store') }}" x-data="{ showPassword: false }">
+<form class="auth-form" method="POST" action="{{ route('register.store') }}">
     @csrf
     <label class="field-label">الاسم الكامل
         <span class="field-wrap"><span class="field-icon">ع</span><input name="name" type="text" autocomplete="name" value="{{ old('name') }}" placeholder="كما يظهر في السجل الجامعي" required></span>
@@ -29,12 +28,7 @@
     <label class="field-label">البريد الإلكتروني الجامعي
         <span class="field-wrap"><span class="field-icon">@</span><input name="email" type="email" autocomplete="email" value="{{ old('email') }}" placeholder="name@msu.edu.ye" required></span>
     </label>
-    <label class="field-label">كلمة المرور
-        <span class="field-wrap"><span class="field-icon">⌑</span><input name="password" :type="showPassword ? 'text' : 'password'" autocomplete="new-password" placeholder="8 أحرف على الأقل" minlength="8" required><button class="field-action" type="button" @click="showPassword = !showPassword" x-text="showPassword ? 'إخفاء' : 'إظهار'"></button></span>
-    </label>
-    <label class="field-label">تأكيد كلمة المرور
-        <span class="field-wrap"><span class="field-icon">⌑</span><input name="password_confirmation" type="password" autocomplete="new-password" minlength="8" required></span>
-    </label>
+    <div class="form-feedback">سيكون الرقم الأكاديمي كلمة المرور تلقائيًا. يستخدم الطالب بريده الجامعي لتسجيل الدخول.</div>
     <label class="check-label consent-label"><input name="consent" type="checkbox" value="1" required><span class="check-box"></span><span>أوافق على استخدام بياناتي للتحقق من سجلي الأكاديمي.</span></label>
     <button class="auth-submit" type="submit">إنشاء حساب <span>←</span></button>
 </form>

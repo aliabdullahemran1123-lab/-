@@ -41,9 +41,13 @@ class DashboardController extends Controller
             'hash' => substr($certificate->file_hash, 0, 8).'…'.substr($certificate->file_hash, -4),
             'url' => route('certificates.show', $certificate->certificate_number),
         ]);
+        $degreeOptions = $certificates->pluck('degree')->filter()->unique()->sort()->values();
+        $majorOptions = $certificates->pluck('major')->filter()->unique()->sort()->values();
 
         return view('welcome', compact(
             'records',
+            'degreeOptions',
+            'majorOptions',
             'totalCertificates',
             'verifiedCertificates',
             'pendingCertificates'

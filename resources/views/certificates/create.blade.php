@@ -4,7 +4,7 @@
 
 @section('content')
 {{-- معالج الإصدار يحتفظ بالبيانات في form ويحدد المسار عبر step (1–3). --}}
-<div class="workflow-page" x-data="certificateWizard(@js($students))">
+<div class="workflow-page" x-data="certificateWizard(@js($students), @js($selectedStudentId))">
     <a class="back-link" href="{{ route('home') }}"><span>→</span> العودة إلى السجل</a>
     <header class="workflow-heading"><div><div class="section-overline">إدارة الشهادات <span>· إصدار جديد</span></div><h1>إصدار شهادة أكاديمية</h1><p>أدخل بيانات الخريج، ثم راجع الشهادة قبل توثيقها.</p></div><span class="workflow-code">UMS / CERTIFICATE</span></header>
     {{-- مؤشر الانتقال من بيانات الطالب إلى المؤهل ثم المراجعة والإصدار. --}}
@@ -27,7 +27,16 @@
                 <input type="hidden" name="gpa" x-bind:value="form.gpa">
                 <input type="hidden" name="graduation_date" x-bind:value="form.graduationDate">
                 <input type="hidden" name="honors" x-bind:value="form.honors">
-                @if ($errors->any())<div class="form-feedback" role="alert">{{ $errors->first() }}</div>@endif
+                @if ($errors->any())
+                    <div class="form-feedback" role="alert">
+                        <strong>تعذر اعتماد الشهادة بسبب البيانات التالية:</strong>
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
                 {{-- الخطوة الأولى: اختيار طالب وملء بياناته من السجل. --}}
                 <div x-show="step === 1" x-transition.opacity>
                     <div class="form-section-title"><span>01</span><div><h2>بيانات الطالب</h2><p>أدخل البيانات المطابقة للسجل الجامعي.</p></div></div>
@@ -40,9 +49,15 @@
                                 @endforeach
                             </select>
                         </label>
-                        <label class="wide-field">الاسم الكامل باللغة العربية<input x-model="form.name" readonly></label>
-                        <label>الرقم الأكاديمي<input x-model="form.studentId" readonly></label>
-                        <label>البريد الجامعي<input x-model="form.email" type="email" readonly></label>
+                        <section class="student-record-summary wide-field" x-show="selectedStudentId" x-cloak aria-live="polite">
+                            <h3>البيانات الأساسية للطالب</h3>
+                            <dl>
+                                <div><dt>الاسم الكامل</dt><dd x-text="form.name"></dd></div>
+                                <div><dt>الرقم الأكاديمي</dt><dd dir="ltr" x-text="form.studentId"></dd></div>
+                                <div><dt>البريد الجامعي</dt><dd x-text="form.email"></dd></div>
+                                <div><dt>سنة الالتحاق</dt><dd x-text="form.enrollmentYear || 'غير مسجل'"></dd></div>
+                            </dl>
+                        </section>
                     </div>
                 </div>
                 {{-- الخطوة الثانية: إدخال بيانات المؤهل والتحقق من الحقول المطلوبة. --}}

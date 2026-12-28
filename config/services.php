@@ -18,10 +18,10 @@ return [
         'token' => env('POSTMARK_TOKEN'),
     ],
 
-    'fabric' => [
-        'endpoint' => env('FABRIC_GATEWAY_URL'),
-        'token' => env('FABRIC_GATEWAY_TOKEN'),
-        'timeout' => (int) env('FABRIC_GATEWAY_TIMEOUT', 8),
+    'evm' => [
+        'endpoint' => env('BLOCKCHAIN_GATEWAY_URL', 'http://127.0.0.1:3000/api'),
+        'token' => env('BLOCKCHAIN_GATEWAY_TOKEN'),
+        'timeout' => (int) env('BLOCKCHAIN_GATEWAY_TIMEOUT', 8),
     ],
 
     'ses' => [
