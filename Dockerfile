@@ -48,7 +48,6 @@ COPY database/migrations/ ./database/migrations/
 COPY database/seeders/ ./database/seeders/
 COPY resources/views/ ./resources/views/
 COPY routes/ ./routes/
-COPY storage/fonts/ ./storage/fonts/
 COPY artisan ./
 
 RUN mkdir -p bootstrap/cache storage/framework/cache/data storage/framework/views storage/logs storage/app/private \
@@ -88,7 +87,6 @@ COPY database/seeders/ ./database/seeders/
 COPY public/ ./public/
 COPY resources/ ./resources/
 COPY routes/ ./routes/
-COPY storage/fonts/ ./storage/fonts/
 COPY artisan composer.json composer.lock ./
 COPY --from=vendor /var/www/html/vendor ./vendor
 COPY --from=assets /var/www/html/public/build ./public/build
