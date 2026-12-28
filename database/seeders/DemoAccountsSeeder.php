@@ -14,8 +14,9 @@ class DemoAccountsSeeder extends Seeder
     public function run(CertificateDocumentService $documents): void
     {
         // حصر حسابات البيانات المعروضة ببيئة التطوير المحلية.
-        if (! app()->environment('local')) {
-            throw new RuntimeException('Demo accounts can only be seeded in the local environment.');
+        if (! app()->environment('local')
+            && (! app()->environment('production') || ! config('app.seed_demo_data'))) {
+            throw new RuntimeException('Demo accounts require local environment or explicit production opt-in.');
         }
 
         // تجهيز حسابي الإدارة والتسجيل اللذين يرتبط بهما إصدار الشهادات.

@@ -12,7 +12,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        if (app()->environment('local')) {
+        if (app()->environment('local')
+            || (app()->environment('production') && config('app.seed_demo_data'))) {
             $this->call(DemoAccountsSeeder::class);
         }
 

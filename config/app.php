@@ -41,6 +41,8 @@ return [
 
     'debug' => (bool) env('APP_DEBUG', false),
 
+    'seed_demo_data' => (bool) env('SEED_DEMO_DATA', false),
+
     /*
     |--------------------------------------------------------------------------
     | Application URL
