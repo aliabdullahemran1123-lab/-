@@ -3,20 +3,20 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6f3ff">
+    <meta name="theme-color" content="#111114">
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/verixa-mark.svg') }}">
     <title>VERIXA | جامعة العلوم الحديثة</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="verixa-shell" x-data="verixaDashboard(@js($records))">
     {{-- القائمة الجانبية للتنقل وإجراءات حساب الجامعة. --}}
     <aside class="sidebar" :class="{ 'sidebar-open': menuOpen }">
-        <a class="brand" href="#home" aria-label="VERIXA الرئيسية">
+        <a class="brand" href="#home" aria-label="UMS — VERIXA الرئيسية">
             <img class="brand-logo-mark" src="{{ asset('images/verixa-mark.svg') }}" alt="">
-            <span class="brand-copy"><strong>VERIXA</strong><small>سجل الشهادات</small></span>
+            <span class="brand-copy"><strong>UMS</strong><small>VERIXA · جامعة العلوم الحديثة</small></span>
         </a>
 
         <div class="sidebar-label">مساحة الجامعة</div>
@@ -68,7 +68,7 @@
             <button class="mobile-menu icon-button" type="button" aria-label="فتح القائمة" @click="menuOpen = !menuOpen">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
-            <div class="breadcrumbs"><span>جامعة العلوم الحديثة</span><i>/</i><strong>سجل الشهادات</strong></div>
+            <div class="breadcrumbs"><span>UMS · جامعة العلوم الحديثة</span><i>/</i><strong>سجل VERIXA</strong></div>
             <div class="topbar-actions">
                 <span class="date-stamp" x-text="today"></span>
                 <button class="icon-button notification-button" type="button" aria-label="الإشعارات" @click="notify('لا توجد إشعارات جديدة.')">

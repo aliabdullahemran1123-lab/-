@@ -2,21 +2,21 @@
   <title id="title">رمز VERIXA</title>
   <defs>
     <linearGradient id="v" x1="20" y1="16" x2="98" y2="103" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#4939b6"/>
-      <stop offset="1" stop-color="#852fb0"/>
+      <stop stop-color="#F5C400"/>
+      <stop offset="1" stop-color="#B58F00"/>
     </linearGradient>
     <linearGradient id="paper" x1="21" y1="51" x2="99" y2="79" gradientUnits="userSpaceOnUse">
       <stop stop-color="#fff"/>
-      <stop offset="1" stop-color="#e9e5fa"/>
+      <stop offset="1" stop-color="#F3F3F5"/>
     </linearGradient>
   </defs>
   <path d="M20 17h17l23 53 24-53h17L67 105H55L20 17Z" fill="url(#v)"/>
   <path d="M19 31h9v58l25 5-7 11-35-9V31h8Zm82 0h-9v58l-25 5 7 11 35-9V31h-8Z" fill="none" stroke="url(#v)" stroke-linejoin="round" stroke-width="5"/>
-  <path d="M29 61c11-8 22-10 33-7 11 3 21 3 30-2 4-2 8-2 11 0v19c-10 7-21 9-33 6-12-3-22-3-31 2-4 2-7 2-10 0V61Z" fill="url(#paper)" stroke="#302878" stroke-width="3"/>
-  <path d="M29 61c-8 0-13 6-13 14s5 13 13 13m0-20c-4 0-6 3-6 7s2 6 6 6" fill="none" stroke="#302878" stroke-linecap="round" stroke-width="3"/>
+  <path d="M29 61c11-8 22-10 33-7 11 3 21 3 30-2 4-2 8-2 11 0v19c-10 7-21 9-33 6-12-3-22-3-31 2-4 2-7 2-10 0V61Z" fill="url(#paper)" stroke="#111114" stroke-width="3"/>
+  <path d="M29 61c-8 0-13 6-13 14s5 13 13 13m0-20c-4 0-6 3-6 7s2 6 6 6" fill="none" stroke="#111114" stroke-linecap="round" stroke-width="3"/>
   <path d="m47 59 16 17 33-40" fill="none" stroke="#fff" stroke-linecap="square" stroke-linejoin="miter" stroke-width="14"/>
-  <path d="m47 59 16 17 33-40" fill="none" stroke="#13a778" stroke-linecap="square" stroke-linejoin="miter" stroke-width="8"/>
-  <path d="M15 45v13m0 12v9m90-34v13m0 12v9" stroke="#623db8" stroke-linecap="round" stroke-width="2.5"/>
-  <circle cx="15" cy="41" r="3.5" fill="#623db8"/><circle cx="15" cy="64" r="3.5" fill="#623db8"/><circle cx="15" cy="84" r="3.5" fill="#623db8"/>
-  <circle cx="105" cy="41" r="3.5" fill="#782eaa"/><circle cx="105" cy="64" r="3.5" fill="#782eaa"/><circle cx="105" cy="84" r="3.5" fill="#782eaa"/>
+  <path d="m47 59 16 17 33-40" fill="none" stroke="#111114" stroke-linecap="square" stroke-linejoin="miter" stroke-width="8"/>
+  <path d="M15 45v13m0 12v9m90-34v13m0 12v9" stroke="#D50016" stroke-linecap="round" stroke-width="2.5"/>
+  <circle cx="15" cy="41" r="3.5" fill="#D50016"/><circle cx="15" cy="64" r="3.5" fill="#D50016"/><circle cx="15" cy="84" r="3.5" fill="#D50016"/>
+  <circle cx="105" cy="41" r="3.5" fill="#D50016"/><circle cx="105" cy="64" r="3.5" fill="#D50016"/><circle cx="105" cy="84" r="3.5" fill="#D50016"/>
 </svg>

@@ -3,28 +3,28 @@
   <desc id="description">توثيق الشهادات والهوية الأكاديمية الرقمية</desc>
   <defs>
     <linearGradient id="v" x1="87" y1="12" x2="374" y2="330" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#4939b6"/>
-      <stop offset=".55" stop-color="#562db0"/>
-      <stop offset="1" stop-color="#8d31b4"/>
+      <stop stop-color="#F5C400"/>
+      <stop offset=".55" stop-color="#E3B500"/>
+      <stop offset="1" stop-color="#B58F00"/>
     </linearGradient>
     <linearGradient id="paper" x1="94" y1="185" x2="365" y2="265" gradientUnits="userSpaceOnUse">
       <stop stop-color="#fff"/>
-      <stop offset="1" stop-color="#ece8fa"/>
+      <stop offset="1" stop-color="#F3F3F5"/>
     </linearGradient>
   </defs>
   <g transform="translate(0 10)">
     <path d="M76 17h75l98 234 104-234h76L270 347h-42L76 17Z" fill="url(#v)"/>
     <path d="M64 53h38v222l99 24-31 39-132-33V53h26Zm374 0h-38v222l-99 24 31 39 132-33V53h-26Z" fill="none" stroke="url(#v)" stroke-linejoin="round" stroke-width="12"/>
-    <path d="M107 183c39-28 79-34 119-22 40 12 78 12 114-7 14-7 27-7 39 0v67c-40 28-80 34-122 22-40-12-77-12-112 7-14 7-27 7-38 0v-67Z" fill="url(#paper)" stroke="#302878" stroke-width="11"/>
-    <path d="M107 183c-29 0-47 21-47 51s18 50 47 50m0-77c-14 0-23 10-23 27s9 25 23 25" fill="none" stroke="#302878" stroke-linecap="round" stroke-width="11"/>
+    <path d="M107 183c39-28 79-34 119-22 40 12 78 12 114-7 14-7 27-7 39 0v67c-40 28-80 34-122 22-40-12-77-12-112 7-14 7-27 7-38 0v-67Z" fill="url(#paper)" stroke="#111114" stroke-width="11"/>
+    <path d="M107 183c-29 0-47 21-47 51s18 50 47 50m0-77c-14 0-23 10-23 27s9 25 23 25" fill="none" stroke="#111114" stroke-linecap="round" stroke-width="11"/>
     <path d="m174 177 62 68 127-156" fill="none" stroke="#fff" stroke-linecap="square" stroke-linejoin="miter" stroke-width="49"/>
-    <path d="m174 177 62 68 127-156" fill="none" stroke="#13a778" stroke-linecap="square" stroke-linejoin="miter" stroke-width="29"/>
-    <path d="M46 96v41m0 38v35m428-114v41m0 38v35" stroke="#633db7" stroke-linecap="round" stroke-width="8"/>
-    <circle cx="46" cy="83" r="12" fill="#633db7"/><circle cx="46" cy="163" r="12" fill="#633db7"/><circle cx="46" cy="224" r="12" fill="#633db7"/>
-    <circle cx="474" cy="83" r="12" fill="#7930ac"/><circle cx="474" cy="163" r="12" fill="#7930ac"/><circle cx="474" cy="224" r="12" fill="#7930ac"/>
-    <circle cx="145" cy="325" r="8" fill="#4c3bb0"/><circle cx="184" cy="340" r="5" fill="#633db7"/>
-    <circle cx="376" cy="340" r="5" fill="#7930ac"/><circle cx="415" cy="325" r="8" fill="#7930ac"/>
+    <path d="m174 177 62 68 127-156" fill="none" stroke="#111114" stroke-linecap="square" stroke-linejoin="miter" stroke-width="29"/>
+    <path d="M46 96v41m0 38v35m428-114v41m0 38v35" stroke="#D50016" stroke-linecap="round" stroke-width="8"/>
+    <circle cx="46" cy="83" r="12" fill="#D50016"/><circle cx="46" cy="163" r="12" fill="#D50016"/><circle cx="46" cy="224" r="12" fill="#D50016"/>
+    <circle cx="474" cy="83" r="12" fill="#D50016"/><circle cx="474" cy="163" r="12" fill="#D50016"/><circle cx="474" cy="224" r="12" fill="#D50016"/>
+    <circle cx="145" cy="325" r="8" fill="#B58F00"/><circle cx="184" cy="340" r="5" fill="#D50016"/>
+    <circle cx="376" cy="340" r="5" fill="#D50016"/><circle cx="415" cy="325" r="8" fill="#B58F00"/>
   </g>
-  <text x="310" y="415" fill="#211752" font-family="Arial, sans-serif" font-size="73" font-weight="500" letter-spacing="3" text-anchor="middle">VERIXA</text>
-  <text x="310" y="460" fill="#211752" font-family="Arial, sans-serif" font-size="23" text-anchor="middle" direction="rtl">توثيق الشهادات والهوية الأكاديمية الرقمية</text>
+  <text x="310" y="415" fill="#111114" font-family="Arial, sans-serif" font-size="73" font-weight="500" letter-spacing="3" text-anchor="middle">VERIXA</text>
+  <text x="310" y="460" fill="#111114" font-family="Arial, sans-serif" font-size="23" text-anchor="middle" direction="rtl">توثيق الشهادات والهوية الأكاديمية الرقمية</text>
 </svg>
