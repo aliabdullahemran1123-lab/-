@@ -18,7 +18,7 @@ RUN apt-get update \
         intl \
         mbstring \
         opcache \
-        pdo_pgsql \
+        pdo_sqlite \
         zip \
     && a2enmod headers rewrite \
     && rm -rf /var/lib/apt/lists/*
@@ -72,7 +72,8 @@ FROM php-base AS production
 
 ENV APP_ENV=production \
     APP_DEBUG=false \
-    DB_CONNECTION=pgsql \
+    DB_CONNECTION=sqlite \
+    DB_DATABASE=/var/www/html/storage/app/private/database.sqlite \
     SESSION_DRIVER=file \
     CACHE_STORE=file \
     QUEUE_CONNECTION=sync \
@@ -100,4 +101,4 @@ RUN sed -ri 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-availabl
 
 EXPOSE 8080
 
-CMD ["sh", "-c", "port=\"${PORT:-8080}\"; sed -ri \"s/^Listen 80$/Listen ${port}/\" /etc/apache2/ports.conf; sed -ri \"s#<VirtualHost \\\\*:80>#<VirtualHost *:${port}>#\" /etc/apache2/sites-available/000-default.conf; mkdir -p storage/app/private storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache; chown -R www-data:www-data storage bootstrap/cache; php artisan migrate --force && exec apache2-foreground"]
+CMD ["sh", "-c", "port=\"${PORT:-8080}\"; sed -ri \"s/^Listen 80$/Listen ${port}/\" /etc/apache2/ports.conf; sed -ri \"s#<VirtualHost \\\\*:80>#<VirtualHost *:${port}>#\" /etc/apache2/sites-available/000-default.conf; mkdir -p storage/app/private storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache; touch storage/app/private/database.sqlite; chown -R www-data:www-data storage/framework bootstrap/cache; chown www-data:www-data storage/app/private storage/app/private/database.sqlite; php artisan migrate --force && exec apache2-foreground"]
