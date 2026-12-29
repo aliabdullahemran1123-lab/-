@@ -4,26 +4,28 @@
     <meta charset="utf-8">
     <style>
         @page { margin: 28px; }
-        body { direction: rtl; font-family: dejavusans, sans-serif; color: #242033; text-align: center; }
-        .frame { border: 2px solid #8e77b7; padding: 34px 46px; height: 455px; position: relative; }
-        .university { color: #5f4c82; font-size: 15px; }
-        .english { color: #858091; font-size: 9px; direction: ltr; margin-top: 5px; }
-        .rule { border-top: 1px solid #d9d2e5; margin: 23px 0; }
-        .label { color: #715b9a; font-size: 14px; margin-top: 18px; }
-        .verification-state { color: #8a622f; font-size: 10px; margin-top: 8px; }
+        body { direction: rtl; font-family: dejavusans, sans-serif; color: #111114; text-align: center; }
+        .frame { border: 2px solid #f5c400; padding: 34px 46px; height: 455px; position: relative; }
+        .university-logo { display: block; width: 72px; height: 102px; margin: 0 auto 8px; }
+        .university { color: #111114; font-size: 15px; }
+        .english { color: #73737a; font-size: 9px; direction: ltr; margin-top: 5px; }
+        .rule { border-top: 1px solid #e3e3e6; margin: 23px 0; }
+        .label { color: #725800; font-size: 14px; margin-top: 18px; }
+        .verification-state { color: #725800; font-size: 10px; margin-top: 8px; }
         h1 { font-size: 29px; margin: 24px 0 16px; }
-        .degree { color: #51416e; font-size: 20px; margin: 14px 0; }
-        .meta { color: #686273; font-size: 11px; margin-top: 16px; }
-        .serial { position: absolute; top: 20px; left: 22px; color: #6f687a; font-size: 9px; direction: ltr; }
+        .degree { color: #725800; font-size: 20px; margin: 14px 0; }
+        .meta { color: #4c4c52; font-size: 11px; margin-top: 16px; }
+        .serial { position: absolute; top: 20px; left: 22px; color: #73737a; font-size: 9px; direction: ltr; }
         .qr { position: absolute; bottom: 20px; left: 24px; width: 88px; height: 88px; }
         .qr svg { width: 88px; height: 88px; }
-        .hash { position: absolute; bottom: 25px; right: 24px; color: #716b7d; font-size: 8px; direction: ltr; }
-        .signature { position: absolute; bottom: 39px; right: 43%; color: #625a70; font-size: 10px; }
+        .hash { position: absolute; bottom: 25px; right: 24px; color: #73737a; font-size: 8px; direction: ltr; }
+        .signature { position: absolute; bottom: 39px; right: 43%; color: #4c4c52; font-size: 10px; }
     </style>
 </head>
 <body>
     {{-- قالب الطباعة: بيانات الشهادة ورمز QR وبصمة التحقق. --}}
     <main class="frame">
+        <img class="university-logo" src="{{ public_path('images/ums-university-crest.png') }}" alt="شعار جامعة العلوم الحديثة">
         <div class="serial">{{ $certificate->certificate_number }}</div>
         <div class="university">جامعة العلوم الحديثة</div>
         <div class="english">MODERN SCIENCES UNIVERSITY</div>

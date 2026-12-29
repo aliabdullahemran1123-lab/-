@@ -137,7 +137,9 @@ class CertificateIssuanceTest extends TestCase
         ]);
         $this->assertMatchesRegularExpression('/^[a-f0-9]{64}$/', $certificate->file_hash);
         Storage::disk('local')->assertExists($certificate->file_path);
-        $this->assertStringStartsWith('%PDF-', Storage::disk('local')->get($certificate->file_path));
+        $pdfContents = Storage::disk('local')->get($certificate->file_path);
+        $this->assertStringStartsWith('%PDF-', $pdfContents);
+        $this->assertStringContainsString('/Subtype /Image', $pdfContents);
         $this->assertNotNull($certificate->source_file_path);
 
         $this->actingAs($student)

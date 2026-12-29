@@ -14,9 +14,9 @@
 <body class="verixa-shell" x-data="verixaDashboard(@js($records))">
     {{-- القائمة الجانبية للتنقل وإجراءات حساب الجامعة. --}}
     <aside class="sidebar" :class="{ 'sidebar-open': menuOpen }">
-        <a class="brand" href="#home" aria-label="UMS — VERIXA الرئيسية">
-            <img class="brand-logo-mark" src="{{ asset('images/verixa-mark.svg') }}" alt="">
-            <span class="brand-copy"><strong>UMS</strong><small>VERIXA · جامعة العلوم الحديثة</small></span>
+        <a class="brand" href="#home" aria-label="نظام VERIXA الرئيسي">
+            <span class="brand-logo-frame"><img class="brand-logo-image" src="{{ asset('images/ums-verixa-logo.png') }}" alt="شعار VERIXA"></span>
+            <span class="brand-copy"><strong>نظام VERIXA</strong><small>جامعة العلوم الحديثة</small></span>
         </a>
 
         <div class="sidebar-label">مساحة الجامعة</div>
@@ -68,7 +68,11 @@
             <button class="mobile-menu icon-button" type="button" aria-label="فتح القائمة" @click="menuOpen = !menuOpen">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
-            <div class="breadcrumbs"><span>UMS · جامعة العلوم الحديثة</span><i>/</i><strong>سجل VERIXA</strong></div>
+            <a class="brand topbar-brand" href="#home" aria-label="نظام VERIXA الرئيسي">
+                <span class="brand-logo-frame"><img class="brand-logo-image" src="{{ asset('images/ums-verixa-logo.png') }}" alt="شعار VERIXA"></span>
+                <span class="brand-copy"><strong>نظام VERIXA</strong></span>
+            </a>
+            <div class="breadcrumbs"><span>نظام VERIXA · جامعة العلوم الحديثة</span><i>/</i><strong>سجل VERIXA</strong></div>
             <div class="topbar-actions">
                 <span class="date-stamp" x-text="today"></span>
                 <button class="icon-button notification-button" type="button" aria-label="الإشعارات" @click="notify('لا توجد إشعارات جديدة.')">

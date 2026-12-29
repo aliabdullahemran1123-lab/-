@@ -15,9 +15,9 @@
     {{-- تخطيط المصادقة: النموذج في جهة والهوية البصرية في الأخرى. --}}
     <main class="auth-layout">
         <section class="auth-form-side">
-            <a class="brand auth-brand" href="{{ route('home') }}" aria-label="UMS — VERIXA الرئيسية">
-                <img class="brand-logo-mark" src="{{ asset('images/verixa-mark.svg') }}" alt="">
-                <span class="brand-copy"><strong>UMS</strong><small>نظام VERIXA</small></span>
+            <a class="brand auth-brand" href="{{ route('home') }}" aria-label="نظام VERIXA الرئيسي">
+                <span class="brand-logo-frame auth-brand-logo-frame"><img class="brand-logo-image" src="{{ asset('images/ums-verixa-logo.png') }}" alt="شعار VERIXA"></span>
+                <span class="brand-copy"><strong>نظام VERIXA</strong><small>التوثيق الأكاديمي</small></span>
             </a>
             <div class="auth-form-wrap">@yield('content')</div>
             <footer class="auth-footer"><span>جامعة العلوم الحديثة</span><span>نظام التوثيق الأكاديمي</span></footer>

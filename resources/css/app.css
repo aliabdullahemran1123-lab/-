@@ -307,3 +307,119 @@ h1, h2, p { margin-top: 0; }.welcome-row h1 { margin-bottom: 5px; color: #292538
 .full-cert-frame { border-color: #e3e3e6; }
 .full-cert-frame::before { border-color: #f1df99; }
 .full-cert-stamp { border-color: var(--ums-red); color: var(--ums-red); }
+
+.brand-logo-frame { display: grid; width: 45px; height: 62px; flex: 0 0 auto; place-items: center; padding: 3px; background: var(--ums-white); border: 1px solid #e3e3e6; border-radius: 4px; }
+.brand-logo-image { display: block; width: 100%; height: 100%; object-fit: contain; }
+.brand-copy strong { font-family: inherit; font-size: 12px; letter-spacing: 0; }
+.brand-logo-frame.auth-brand-logo-frame { width: 52px; height: 78px; }
+.portal-header .brand-logo-frame { width: 45px; height: 60px; }
+.portal-header .brand-copy strong, .sidebar .brand-copy strong { color: var(--ums-white); }
+.portal-header .brand-copy small, .sidebar .brand-copy small { color: #d3d3d7; }
+.auth-brand .brand-copy strong { color: var(--ums-black); }
+.auth-brand .brand-copy small { color: #73737a; }
+@media (max-width: 760px) {
+    .portal-header .brand-logo-frame { width: 36px; height: 48px; }
+}
+.auth-step, .auth-options, .auth-switch, .auth-security, .auth-footer { color: #73737a; }
+.auth-heading h1, .field-wrap input, .field-wrap select { color: var(--ums-black); }
+.auth-heading p, .field-icon, .field-wrap input::placeholder, .check-label { color: #73737a; }
+.field-label { color: #4c4c52; }
+.field-action, .auth-options a, .auth-switch a { color: #725800; }
+.security-glyph { color: var(--ums-gold); }
+.check-box { border-color: #d6d6da; }
+
+.back-link, .workflow-heading p, .detail-heading p, .wizard-steps,
+.form-section-title p, .form-grid label, .upload-field, .review-kicker,
+.review-doc-foot, .review-document p, .review-note, .student-summary span,
+.student-count, .student-cert-copy small, .student-cert-copy > span,
+.student-share p, .empty-state, .detail-list dt, .signature-line,
+.full-cert-subtitle, .full-cert-copy, .preview-toolbar, .section-overline,
+.records-select-filter, .records-table th, .student-cell small, .degree-major,
+.date-cell, .record-hash, .table-foot, .page-footer { color: #73737a; }
+.step-current, .form-section-title > span, .review-degree, .text-action,
+.certificate-open, .thumb-seal, .full-cert-label, .all-records { color: #725800; }
+.step-current .step-marker, .step-done .step-marker { background: var(--ums-gold); border-color: var(--ums-gold); color: var(--ums-black); }
+.form-section-title h2, .review-doc-head, .review-student, .student-summary strong,
+.student-section-heading h2, .student-share h2, .student-cert-copy strong,
+.full-cert-top, .full-cert-name, .detail-list dd, .dialog-card h2 { color: var(--ums-black); }
+.aside-ornament, .aside-kicker, .student-hero-glyph, .secure-mark,
+.feature-kicker, .feature-kicker-dot { color: var(--ums-gold); }
+.feature-link { border-color: var(--ums-gold); color: var(--ums-white); }
+.feature-copy p { color: #d3d3d7; }
+.student-orbit { border-color: rgba(245,196,0,.2); }
+.student-summary, .student-certificate-row, .certificate-thumb, .student-share,
+.review-document, .full-certificate, .filter-group, .records-table thead,
+.records-table tbody tr:hover, .payment-record-row { background-color: var(--ums-gray); }
+.student-certificate-row:hover { border-color: var(--ums-gold); }
+.tone-lilac { background: #fff9dc; border-color: #f1df99; color: #725800; }
+.thumb-lines i, .document-line { background: #e3e3e6; }
+.thumb-qr, .share-qr, .student-hero-tag, .full-cert-serial,
+.full-cert-qr, .review-doc-code, .review-doc-foot b { color: #4c4c52; }
+.share-qr, .certificate-thumb, .full-cert-frame, .search-field,
+.records-select-filter select, .form-grid input, .form-grid select,
+.upload-field input, .issue-form input, .issue-form select { border-color: #e3e3e6; }
+.student-cell strong, .degree-name, .records-select-filter select,
+.issue-form input, .issue-form select, .form-grid input, .form-grid select { color: #4c4c52; }
+.filter-group button.filter-active { background: #fff9dc; color: #725800; }
+.filter-group button span, .row-action { color: #73737a; }
+.row-action:hover, .icon-button:hover { background: #fff9dc; border-color: var(--ums-gold); color: #725800; }
+.icon-button:hover { background: var(--ums-white); }
+.primary-action { box-shadow: 0 4px 11px rgba(17,17,20,.12); }
+.primary-action:hover { box-shadow: 0 7px 17px rgba(17,17,20,.16); }
+.network-pulse { border-color: rgba(245,196,0,.18); }
+.metric-value, .metric-main .metric-value, .art-document { color: var(--ums-black); }
+.metric-watermark { color: rgba(17,17,20,.06); }
+.document-label, .document-qr i, .document-qr b { color: #725800; }
+.document-name { background: #e3e3e6; }
+.chain-footer-dot { background: var(--ums-gold); }
+.toast-message { background: var(--ums-black); border-color: #45454a; color: var(--ums-white); }
+.dialog-close { background: var(--ums-gray); border-color: #e3e3e6; color: #4c4c52; }
+.form-notice { color: #725800; }
+.form-notice span { color: var(--ums-gold); }
+.verify-dialog-mark { background: #fff9dc; border-color: #f1df99; color: #725800; }
+.verify-result { background: #fff9dc; color: #725800; }
+.payment-settings-form > label:not(.check-label), .verify-another label,
+.payment-record-row span, .payment-record-row small { color: #73737a; }
+.payment-record-row strong, .payment-gate-copy, .payment-gate-summary dd { color: var(--ums-black); }
+.portal-page input:focus, .portal-page select:focus, .verixa-shell input:focus,
+.verixa-shell select:focus { border-color: var(--ums-gold); }
+.eyebrow, .metric-label, .art-index, .section-overline span,
+.feature-kicker-en, .chain-detail strong, .search-field input,
+.table-foot strong, .page-footer > span:first-child { color: #73737a; }
+.page-footer i { color: var(--ums-gold); }
+.verify-feature::before { background-image: radial-gradient(rgba(245,196,0,.18) .55px, transparent .55px); }
+.art-document { background: var(--ums-white); border-color: #e3e3e6; }
+.art-document::before { border-color: #e3e3e6; }
+.document-rule { background: #e3e3e6; }
+.document-sign { border-color: #d6d6da; }
+.document-qr { border-color: #d6d6da; }
+.document-qr i, .document-qr b { background: var(--ums-black); }
+.document-qr i:first-child, .document-qr i:nth-child(3), .document-qr b {
+    background: var(--ums-white);
+    outline-color: var(--ums-black);
+}
+.document-university small { color: #73737a; }
+.records-table tbody tr:hover { background-color: var(--ums-gray); }
+.payment-record-row { border-color: #e3e3e6; }
+.full-cert-degree { color: #725800; }
+.integrity-card strong, .payment-gate-copy h2 { color: var(--ums-black); }
+.integrity-card code { background: var(--ums-gray); color: #4c4c52; }
+.integrity-link, .detail-private-note span { color: #725800; }
+.detail-private-note { background: var(--ums-gray); color: #73737a; }
+.verify-backdrop-mark { color: rgba(17,17,20,.04); }
+.verify-eyebrow, .verify-page-top, .verify-page-footer,
+.verify-result-description, .verified-record-fields small,
+.verified-record-id { color: #73737a; }
+.verify-result-title, .verified-record-fields strong { color: var(--ums-black); }
+.verified-record { background: var(--ums-gray); border-color: #e3e3e6; }
+.verified-record-top { color: #4c4c52; }
+.verified-record-id code { color: #725800; }
+.emblem-not-found { color: #73737a; }
+.verify-content input, .verify-another input { color: #4c4c52; }
+.topbar-brand { display: none; }
+@media (max-width: 760px) {
+    .topbar-brand { display: flex; gap: 6px; }
+    .topbar-brand .brand-logo-frame { width: 34px; height: 46px; padding: 2px; }
+    .topbar-brand .brand-copy strong { font-size: 10px; white-space: nowrap; }
+    .breadcrumbs { display: none; }
+}

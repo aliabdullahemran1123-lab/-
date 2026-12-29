@@ -14,7 +14,10 @@
 <body class="portal-page">
     {{-- غلاف صفحات البوابة: الهوية والتنقل والحساب. --}}
     <header class="portal-header">
-        <a class="brand" href="{{ route('home') }}" aria-label="UMS — VERIXA الرئيسية"><img class="brand-logo-mark" src="{{ asset('images/verixa-mark.svg') }}" alt=""><span class="brand-copy"><strong>UMS</strong><small>VERIXA · جامعة العلوم الحديثة</small></span></a>
+        <a class="brand" href="{{ route('home') }}" aria-label="نظام VERIXA الرئيسي">
+            <span class="brand-logo-frame"><img class="brand-logo-image" src="{{ asset('images/ums-verixa-logo.png') }}" alt="شعار VERIXA"></span>
+            <span class="brand-copy"><strong>نظام VERIXA</strong><small>جامعة العلوم الحديثة</small></span>
+        </a>
         <nav class="portal-nav" aria-label="تنقل الصفحة">
             @if (auth()->user()?->role === 'student')
                 <a href="{{ route('student.index') }}">شهاداتي</a>
