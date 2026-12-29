@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
 use App\Models\Certificate;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -37,11 +37,42 @@ class AuthController extends Controller
             return back()->withErrors(['email' => 'بيانات الدخول غير صحيحة.'])->onlyInput('email');
         }
 
+        if (! Auth::user()->is_active) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')
+                ->withErrors(['email' => 'هذا الحساب موقوف. يرجى التواصل مع مسؤول النظام.']);
+        }
+
         $request->session()->regenerate();
 
-        return redirect()->route(Auth::user()->role === 'student'
-            ? 'student.index'
-            : 'home');
+        $user = Auth::user();
+        if ($user->role === 'student') {
+            return redirect()->route('student.index');
+        }
+
+        foreach ([
+            'view-dashboard' => 'home',
+            'manage-certificate-requests' => 'certificate-requests.index',
+            'manage-students' => 'students.index',
+            'issue-certificates' => 'certificates.create',
+            'manage-payments' => 'payments.settings',
+            'manage-staff-users' => 'staff-users.index',
+        ] as $permission => $route) {
+            if ($user->can($permission)) {
+                return redirect()->route($route);
+            }
+        }
+
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login')
+            ->withErrors(['email' => 'لا توجد صلاحيات مفعلة لهذا الحساب. يرجى التواصل مع مسؤول النظام.']);
     }
 
     /**

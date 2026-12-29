@@ -21,6 +21,14 @@
         <nav class="portal-nav" aria-label="تنقل الصفحة">
             @if (auth()->user()?->role === 'student')
                 <a href="{{ route('student.index') }}">شهاداتي</a>
+                <a href="{{ route('certificate-requests.index') }}">طلباتي</a>
+            @else
+                @can('view-dashboard')<a href="{{ route('home') }}">لوحة الجامعة</a>@endcan
+                @can('manage-certificate-requests')<a href="{{ route('certificate-requests.index') }}">طلبات التوثيق</a>@endcan
+                @can('manage-students')<a href="{{ route('students.index') }}">الطلاب</a>@endcan
+                @can('issue-certificates')<a href="{{ route('certificates.create') }}">إصدار شهادة</a>@endcan
+                @can('manage-payments')<a href="{{ route('payments.settings') }}">الرسوم والدفع</a>@endcan
+                @can('manage-staff-users')<a href="{{ route('staff-users.index') }}">المستخدمون</a>@endcan
             @endif
             <a href="{{ route('verify.show') }}">التحقق</a>
         </nav>

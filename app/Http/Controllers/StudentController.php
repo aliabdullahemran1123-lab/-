@@ -19,7 +19,11 @@ class StudentController extends Controller
             }
         }
         $certificates->load('paymentRecord');
+        $studentRequests = $student->certificateRequests()
+            ->latest()
+            ->limit(5)
+            ->get();
 
-        return view('student.index', compact('student', 'certificates'));
+        return view('student.index', compact('student', 'certificates', 'studentRequests'));
     }
 }

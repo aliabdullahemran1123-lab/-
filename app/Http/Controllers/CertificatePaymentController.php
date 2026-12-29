@@ -102,7 +102,7 @@ class CertificatePaymentController extends Controller
                 'amount' => $amount,
                 'provider' => $data['provider'],
                 'status' => 'succeeded',
-                'reference' => 'SIM-' . Str::upper(Str::random(12)),
+                'reference' => 'SIM-'.Str::upper(Str::random(12)),
                 'details' => [
                     'mode' => 'wallet-entry',
                     'provider_label' => match ($data['provider']) {
@@ -148,7 +148,7 @@ class CertificatePaymentController extends Controller
     public function manualUnlock(Request $request, string $certificate): RedirectResponse
     {
         $certificate = Certificate::where('certificate_number', $certificate)->firstOrFail();
-        abort_unless($request->user()->can('issue-certificates'), 403);
+        abort_unless($request->user()->can('manage-payments'), 403);
 
         $data = $request->validate([
             'reason' => ['required', 'string', 'min:5', 'max:255'],
@@ -180,7 +180,7 @@ class CertificatePaymentController extends Controller
     public function revokeManualUnlock(Request $request, string $certificate): RedirectResponse
     {
         $certificate = Certificate::where('certificate_number', $certificate)->firstOrFail();
-        abort_unless($request->user()->can('issue-certificates'), 403);
+        abort_unless($request->user()->can('manage-payments'), 403);
 
         $record = $this->ensureRecord($certificate);
         $record->update([

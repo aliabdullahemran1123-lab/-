@@ -30,14 +30,33 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
                 <span>الشهادات</span>
             </a>
-            <a class="nav-link" href="{{ route('students.create') }}">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M16 11h6"/></svg>
-                <span>الطلاب</span>
-            </a>
-            <a class="nav-link" href="{{ route('payments.settings') }}">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
-                <span>الرسوم والدفع</span>
-            </a>
+            @can('manage-students')
+                <a class="nav-link" href="{{ route('students.create') }}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M16 11h6"/></svg>
+                    <span>الطلاب</span>
+                </a>
+            @endcan
+            @can('manage-certificate-requests')
+                <a class="nav-link" href="{{ route('certificate-requests.index') }}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+                    <span>طلبات التوثيق</span>
+                    @if ($pendingCertificateRequests)
+                        <span class="nav-count">{{ str_pad((string) $pendingCertificateRequests, 2, '0', STR_PAD_LEFT) }}</span>
+                    @endif
+                </a>
+            @endcan
+            @can('manage-payments')
+                <a class="nav-link" href="{{ route('payments.settings') }}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
+                    <span>الرسوم والدفع</span>
+                </a>
+            @endcan
+            @can('manage-staff-users')
+                <a class="nav-link" href="{{ route('staff-users.index') }}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M19 8v6M16 11h6"/></svg>
+                    <span>المستخدمون والصلاحيات</span>
+                </a>
+            @endcan
             <a class="nav-link" href="{{ route('verify.show') }}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11l2 2 4-4"/></svg>
                 <span>التحقق العام</span>
@@ -88,9 +107,11 @@
                     <h1>صباح الخير، <span>{{ auth()->user()->name }}</span><span class="title-spark" aria-hidden="true">✳</span></h1>
                     <p class="welcome-copy">كل شهادة في مكانها الصحيح. وسجلّها محفوظ كما أُصدر.</p>
                 </div>
-                <a class="primary-action" href="{{ route('certificates.create') }}">
-                    <span class="action-plus" aria-hidden="true">+</span> إصدار شهادة جديدة
-                </a>
+                @can('issue-certificates')
+                    <a class="primary-action" href="{{ route('certificates.create') }}">
+                        <span class="action-plus" aria-hidden="true">+</span> إصدار شهادة جديدة
+                    </a>
+                @endcan
             </section>
 
             <section class="overview-grid reveal-item" aria-label="ملخص الشهادات">

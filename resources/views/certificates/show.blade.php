@@ -135,13 +135,13 @@
             @if (session('status'))
                 <div class="form-feedback" role="status">{{ session('status') }}</div>
             @endif
-            @if (auth()->user()->role === 'registrar' && $certificate->status === 'pending_verification')
+            @if (auth()->user()->can('issue-certificates') && $certificate->status === 'pending_verification')
                 <form method="POST" action="{{ route('certificates.anchor', $certificate->certificate_number) }}">
                     @csrf
                     <button class="primary-action form-submit" type="submit">إعادة محاولة توثيق الشبكة</button>
                 </form>
             @endif
-            @if (auth()->user()->can('issue-certificates') && $paymentRecord)
+            @if (auth()->user()->can('manage-payments') && $paymentRecord)
                 <section class="integrity-card">
                     <span class="integrity-mark">₪</span>
                     <div><strong>رسوم الشهادة</strong><p>{{ $paymentRecord->isUnlocked() ? 'الشهادة متاحة للطالب' : 'الشهادة مقفلة لحساب الطالب' }}</p></div>

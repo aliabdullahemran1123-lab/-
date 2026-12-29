@@ -30,5 +30,16 @@ class ProductionDemoSeederTest extends TestCase
 
         $this->assertDatabaseHas('users', ['email' => 'noura@msu.edu.ye']);
         $this->assertDatabaseHas('certificates', ['certificate_number' => 'VX-2026-DEMO0001']);
+        $this->assertDatabaseHas('users', [
+            'email' => 'registrar@verixa.test',
+            'name' => 'عادل الحاج',
+            'role' => 'admin',
+            'is_active' => true,
+        ]);
+        $this->assertDatabaseHas('users', [
+            'email' => 'admin@verixa.test',
+            'role' => 'registrar',
+            'is_active' => false,
+        ]);
     }
 }

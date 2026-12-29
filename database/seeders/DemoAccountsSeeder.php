@@ -19,22 +19,23 @@ class DemoAccountsSeeder extends Seeder
             throw new RuntimeException('Demo accounts require local environment or explicit production opt-in.');
         }
 
-        // تجهيز حسابي الإدارة والتسجيل اللذين يرتبط بهما إصدار الشهادات.
-        User::updateOrCreate(
-            ['email' => 'admin@verixa.test'],
-            [
-                'name' => 'مدير النظام',
-                'password' => 'Admin2026!',
-                'role' => 'admin',
-            ]
-        );
-
-        $registrar = User::updateOrCreate(
+        // عادل الحاج هو حساب إدارة النظام والتسجيل الافتراضي.
+        $admin = User::updateOrCreate(
             ['email' => 'registrar@verixa.test'],
             [
                 'name' => 'عادل الحاج',
                 'password' => 'University2026!',
+                'role' => 'admin',
+            ]
+        );
+        User::updateOrCreate(
+            ['email' => 'admin@verixa.test'],
+            [
+                'name' => 'مدير النظام السابق',
+                'password' => 'Admin2026!',
                 'role' => 'registrar',
+                'staff_permissions' => [],
+                'is_active' => false,
             ]
         );
 
@@ -135,7 +136,7 @@ class DemoAccountsSeeder extends Seeder
                 ['certificate_number' => $certificateNumber],
                 [
                     'user_id' => $student->id,
-                    'issued_by' => $registrar->id,
+                    'issued_by' => $admin->id,
                     'student_name' => $student->name,
                     'student_number' => $student->student_number,
                     'student_email' => $student->email,
@@ -174,7 +175,7 @@ class DemoAccountsSeeder extends Seeder
                 // تسجيل الإصدار مرة واحدة لتفادي تكرار الحدث عند إعادة البذر.
                 ['event' => 'issued'],
                 [
-                    'actor_id' => $registrar->id,
+                    'actor_id' => $admin->id,
                     'details' => ['status' => 'pending_verification', 'source' => 'ui_seed'],
                 ]
             );

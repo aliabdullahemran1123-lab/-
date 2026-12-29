@@ -3,43 +3,75 @@
 <head>
     <meta charset="utf-8">
     <style>
-        @page { margin: 28px; }
-        body { direction: rtl; font-family: dejavusans, sans-serif; color: #111114; text-align: center; }
-        .frame { border: 2px solid #f5c400; padding: 34px 46px; height: 455px; position: relative; }
-        .university-logo { display: block; width: 72px; height: 102px; margin: 0 auto 8px; }
-        .university { color: #111114; font-size: 15px; }
-        .english { color: #73737a; font-size: 9px; direction: ltr; margin-top: 5px; }
-        .rule { border-top: 1px solid #e3e3e6; margin: 23px 0; }
-        .label { color: #725800; font-size: 14px; margin-top: 18px; }
-        .verification-state { color: #725800; font-size: 10px; margin-top: 8px; }
-        h1 { font-size: 29px; margin: 24px 0 16px; }
-        .degree { color: #725800; font-size: 20px; margin: 14px 0; }
-        .meta { color: #4c4c52; font-size: 11px; margin-top: 16px; }
-        .serial { position: absolute; top: 20px; left: 22px; color: #73737a; font-size: 9px; direction: ltr; }
-        .qr { position: absolute; bottom: 20px; left: 24px; width: 88px; height: 88px; }
-        .qr svg { width: 88px; height: 88px; }
-        .hash { position: absolute; bottom: 25px; right: 24px; color: #73737a; font-size: 8px; direction: ltr; }
-        .signature { position: absolute; bottom: 39px; right: 43%; color: #4c4c52; font-size: 10px; }
+        @page { margin: 12px; }
+        body { direction: rtl; font-family: dejavusans, sans-serif; color: #24211d; text-align: center; margin: 0; }
+        .frame { border: 2px solid #b68a2f; padding: 7px; page-break-inside: avoid; }
+        .inner-frame { border: 1px solid #79242c; padding: 12px 110px 12px 28px; position: relative; page-break-inside: avoid; }
+        .certificate-content { page-break-inside: avoid; }
+        .serial { position: absolute; top: 12px; left: 16px; color: #68635b; font-size: 9px; direction: ltr; }
+        .university-logo { display: block; width: 48px; height: 67px; margin: 0 auto 3px; }
+        .university { color: #211d18; font-size: 18px; font-weight: bold; }
+        .english { color: #68635b; font-size: 9px; direction: ltr; margin-top: 4px; }
+        .rule { border-top: 1px solid #b68a2f; margin: 9px 0 7px; }
+        .label { color: #79242c; font-size: 14px; font-weight: bold; margin-top: 5px; }
+        .verification-state { color: #706b62; font-size: 9px; margin-top: 5px; }
+        .statement { font-size: 12px; margin: 9px 0 4px; }
+        h1 { color: #211d18; font-size: 25px; margin: 5px 0 4px; }
+        .degree { color: #79242c; font-size: 17px; font-weight: bold; margin: 5px 0 8px; }
+        .details { border-collapse: collapse; margin: 0 auto; width: 88%; font-size: 10px; page-break-inside: avoid; }
+        .details td { border-bottom: 1px solid #e8dfcd; padding: 4px 8px; text-align: right; }
+        .details .field { color: #79242c; font-weight: bold; width: 18%; }
+        .details .value { color: #302c27; width: 32%; }
+        .footer { border-top: 1px solid #e8dfcd; margin-top: 38mm; padding-top: 7px; width: 100%; page-break-inside: avoid; }
+        .signature { color: #4c4842; font-size: 10px; text-align: center; }
+        .qr-panel { position: absolute; right: 15px; top: 220px; width: 86px; text-align: center; page-break-inside: avoid; }
+        .qr { width: 78px; height: 78px; margin: 0 auto 2px; }
+        .qr svg { width: 78px; height: 78px; }
+        .qr-caption { color: #68635b; font-size: 8px; text-align: center; }
     </style>
 </head>
 <body>
-    {{-- قالب الطباعة: بيانات الشهادة ورمز QR وبصمة التحقق. --}}
     <main class="frame">
-        <img class="university-logo" src="{{ public_path('images/ums-university-crest.png') }}" alt="شعار جامعة العلوم الحديثة">
-        <div class="serial">{{ $certificate->certificate_number }}</div>
-        <div class="university">جامعة العلوم الحديثة</div>
-        <div class="english">MODERN SCIENCES UNIVERSITY</div>
-        <div class="rule"></div>
-        <div class="label">شهادة أكاديمية</div>
-        <div class="verification-state">{{ $certificate->status === 'verified' ? 'موثقة على شبكة الجامعة' : 'نسخة غير موثقة - بانتظار اعتماد الشبكة' }}</div>
-        <p>تشهد جامعة العلوم الحديثة بأن</p>
-        <h1>{{ $certificate->student_name }}</h1>
-        <p>قد أتم/أتمت متطلبات الحصول على درجة</p>
-        <div class="degree">{{ $certificate->degree }} في {{ $certificate->major }}</div>
-        <div class="meta">{{ $certificate->faculty }} | تاريخ التخرج: {{ $certificate->graduation_date->format('d/m/Y') }}</div>
-        <div class="meta">التقدير: {{ $certificate->honors }}@if ($certificate->gpa) | المعدل: {{ $certificate->gpa }}@endif</div>
-        <div class="signature">مسجّل الجامعة<br>{{ $certificate->issuer?->name ?? 'غير محدد' }}</div>
-        <div class="qr">{!! $qrSvg !!}</div>
+        <div class="inner-frame">
+            <div class="serial">{{ $certificate->certificate_number }}</div>
+            <aside class="qr-panel">
+                <div class="qr">{!! $qrSvg !!}</div>
+                <div class="qr-caption">امسح الرمز للتحقق</div>
+            </aside>
+            <section class="certificate-content">
+                <img class="university-logo" src="{{ public_path('images/ums-university-crest.png') }}" alt="شعار جامعة العلوم الحديثة">
+                <div class="university">جامعة العلوم الحديثة</div>
+                <div class="english">MODERN SCIENCES UNIVERSITY</div>
+                <div class="rule"></div>
+                <div class="label">شهادة تخرج</div>
+                <div class="verification-state">{{ $certificate->status === 'verified' ? 'موثقة على شبكة الجامعة' : 'نسخة غير موثقة - بانتظار اعتماد الشبكة' }}</div>
+                <p class="statement">تشهد جامعة العلوم الحديثة بأن</p>
+                <h1>{{ $certificate->student_name }}</h1>
+                <p class="statement">قد حصل/حصلت على الدرجة العلمية</p>
+                <div class="degree">{{ $certificate->degree }} في {{ $certificate->major }}</div>
+
+                <table class="details">
+                    <tbody>
+                        <tr>
+                            <td class="field">الكلية</td>
+                            <td class="value">{{ $certificate->faculty }}</td>
+                            <td class="field">تاريخ التخرج</td>
+                            <td class="value">{{ $certificate->graduation_date->format('d/m/Y') }}</td>
+                        </tr>
+                        <tr>
+                            <td class="field">التقدير</td>
+                            <td class="value">{{ $certificate->honors }}</td>
+                            <td class="field">المعدل</td>
+                            <td class="value">{{ $certificate->gpa ?: 'غير محدد' }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="footer">
+                    <div class="signature">مسجّل الجامعة<br>{{ $certificate->issuer?->name ?? 'غير محدد' }}</div>
+                </div>
+            </section>
+        </div>
     </main>
 </body>
 </html>

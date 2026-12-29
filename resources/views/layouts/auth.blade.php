@@ -17,16 +17,13 @@
         <section class="auth-form-side">
             <a class="brand auth-brand" href="{{ route('home') }}" aria-label="نظام VERIXA الرئيسي">
                 <span class="brand-logo-frame auth-brand-logo-frame"><img class="brand-logo-image" src="{{ asset('images/ums-verixa-logo.png') }}" alt="شعار VERIXA"></span>
-                <span class="brand-copy"><strong>نظام VERIXA</strong><small>التوثيق الأكاديمي</small></span>
             </a>
             <div class="auth-form-wrap">@yield('content')</div>
-            <footer class="auth-footer"><span>جامعة العلوم الحديثة</span><span>نظام التوثيق الأكاديمي</span></footer>
         </section>
         <aside class="auth-art-side" aria-label="هوية جامعة العلوم الحديثة وVERIXA">
             <div class="auth-art-center">
                 <img class="auth-full-logo" src="{{ asset('images/ums-verixa-logo.png') }}" alt="شعار VERIXA الذهبي والأحمر">
             </div>
-            <div class="auth-art-copy"><span class="auth-kicker">UMS · جامعة العلوم الحديثة</span><p>VERIXA · نظام التوثيق الأكاديمي<br>معرفة · إبداع · مستقبل أفضل</p></div>
         </aside>
     </main>
 </body>

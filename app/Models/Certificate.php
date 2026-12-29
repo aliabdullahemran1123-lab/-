@@ -76,4 +76,9 @@ class Certificate extends Model
     {
         return $this->hasMany(CertificateAccessEvent::class);
     }
+
+    public function request(): \Illuminate\Database\Eloquent\Relations\HasOne
+    {
+        return $this->hasOne(CertificateRequest::class);
+    }
 }

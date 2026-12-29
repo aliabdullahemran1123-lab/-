@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Certificate;
+use App\Models\CertificateRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -19,13 +20,31 @@ class DashboardController extends Controller
             return redirect()->route('student.index');
         }
 
-        /** لا يُعرض ملخص الإدارة إلا لمن اجتاز بوابة إصدار الشهادات. */
-        abort_unless($user->can('issue-certificates'), 403);
+        if (! $user->can('view-dashboard')) {
+            foreach ([
+                'manage-certificate-requests' => 'certificate-requests.index',
+                'manage-students' => 'students.index',
+                'issue-certificates' => 'certificates.create',
+                'manage-payments' => 'payments.settings',
+                'manage-staff-users' => 'staff-users.index',
+            ] as $permission => $route) {
+                if ($user->can($permission)) {
+                    return redirect()->route($route);
+                }
+            }
+
+            abort(403);
+        }
 
         $certificates = Certificate::query()->latest('issued_at')->limit(20)->get();
         $totalCertificates = Certificate::count();
         $verifiedCertificates = Certificate::where('status', 'verified')->count();
         $pendingCertificates = Certificate::where('status', 'pending_verification')->count();
+        $pendingCertificateRequests = CertificateRequest::whereIn('status', [
+            CertificateRequest::STATUS_SUBMITTED,
+            CertificateRequest::STATUS_UNDER_REVIEW,
+            CertificateRequest::STATUS_NEEDS_INFORMATION,
+        ])->count();
 
         /** تهيئة السجلات بالشكل الذي تحتاجه لوحة العرض. */
         $records = $certificates->map(fn (Certificate $certificate): array => [
@@ -50,7 +69,8 @@ class DashboardController extends Controller
             'majorOptions',
             'totalCertificates',
             'verifiedCertificates',
-            'pendingCertificates'
+            'pendingCertificates',
+            'pendingCertificateRequests'
         ));
     }
 }

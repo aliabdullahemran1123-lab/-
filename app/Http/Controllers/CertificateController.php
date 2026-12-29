@@ -6,9 +6,9 @@ use App\Models\Certificate;
 use App\Models\User;
 use App\Services\CertificateDocumentService;
 use App\Services\LocalEvmCertificateAnchor;
-use App\Http\Controllers\CertificatePaymentController;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -42,8 +42,7 @@ class CertificateController extends Controller
         CertificateDocumentService $documents,
         LocalEvmCertificateAnchor $anchor,
         CertificatePaymentController $payments
-    ): RedirectResponse
-    {
+    ): RedirectResponse {
         $data = $request->validate([
             'student_id' => ['nullable', 'integer', Rule::exists('users', 'id')->where('role', 'student')],
             'student_name' => ['required_without:student_id', 'string', 'max:255'],
@@ -134,6 +133,7 @@ class CertificateController extends Controller
      */
     public function anchor(string $certificate, LocalEvmCertificateAnchor $anchor): RedirectResponse
     {
+        abort_unless(request()->user()->can('issue-certificates'), 403);
         $record = Certificate::where('certificate_number', $certificate)->firstOrFail();
         $anchored = $record->status === 'pending_verification'
             && $anchor->anchor($record, request()->user()->id);
@@ -161,13 +161,16 @@ class CertificateController extends Controller
         /** السماح للموظف المخول أو لصاحب الشهادة المسجل فقط. */
         abort_unless(
             $user
-                && (in_array($user->role, ['registrar', 'admin'], true)
+                && ($user->can('issue-certificates')
+                || $user->can('manage-payments')
                 || ($user->role === 'student' && (int) $record->user_id === (int) $user->getKey())),
             403
         );
 
         $paymentRecord = $payments->ensureRecord($record);
-        $unlocked = in_array($user->role, ['registrar', 'admin'], true) || $paymentRecord->isUnlocked();
+        $unlocked = $user->can('issue-certificates')
+            || $user->can('manage-payments')
+            || $paymentRecord->isUnlocked();
         $payments->recordViewAttempt(
             $record,
             $user?->getKey(),
@@ -180,7 +183,7 @@ class CertificateController extends Controller
             ->first();
         $blockchainDetails = $blockchainEvent?->details ?? [];
         if (isset($blockchainDetails['anchored_at']) && is_numeric($blockchainDetails['anchored_at'])) {
-            $blockchainDetails['anchored_at'] = \Illuminate\Support\Carbon::createFromTimestamp(
+            $blockchainDetails['anchored_at'] = Carbon::createFromTimestamp(
                 (int) $blockchainDetails['anchored_at']
             )->format('d/m/Y H:i');
         }
@@ -205,7 +208,8 @@ class CertificateController extends Controller
         /** تطبيق قاعدة الوصول نفسها على تنزيل ملف الشهادة. */
         abort_unless(
             $user
-                && (in_array($user->role, ['registrar', 'admin'], true)
+                && ($user->can('issue-certificates')
+                || $user->can('manage-payments')
                 || ($user->role === 'student' && (int) $record->user_id === (int) $user->getKey())),
             403
         );

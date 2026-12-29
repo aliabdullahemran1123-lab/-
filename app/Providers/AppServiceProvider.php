@@ -20,9 +20,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        /** قصر إصدار الشهادات على المسجلين والمديرين. */
-        Gate::define('issue-certificates', fn ($user): bool => in_array($user->role, ['registrar', 'admin'], true));
+        Gate::define('manage-staff-users', fn ($user): bool => $user->role === 'admin' && $user->is_active);
+        Gate::define('view-dashboard', fn ($user): bool => $user->hasStaffPermission('view-dashboard'));
+        Gate::define('issue-certificates', fn ($user): bool => $user->hasStaffPermission('issue-certificates'));
+        Gate::define('manage-certificate-requests', fn ($user): bool => $user->hasStaffPermission('manage-certificate-requests'));
+        Gate::define('manage-students', fn ($user): bool => $user->hasStaffPermission('manage-students'));
+        Gate::define('manage-payments', fn ($user): bool => $user->hasStaffPermission('manage-payments'));
         /** تخصيص بوابة الطالب للحسابات ذات دور الطالب. */
-        Gate::define('student-portal', fn ($user): bool => $user->role === 'student');
+        Gate::define('student-portal', fn ($user): bool => $user->role === 'student' && $user->is_active);
     }
 }

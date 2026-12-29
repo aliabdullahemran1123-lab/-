@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\User;
 use App\Models\Certificate;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
@@ -212,5 +212,22 @@ class AuthenticationTest extends TestCase
         $this->actingAs($student)
             ->post(route('students.store'), [])
             ->assertForbidden();
+    }
+
+    public function test_inactive_employee_cannot_log_in(): void
+    {
+        $staff = User::factory()->create([
+            'role' => 'registrar',
+            'is_active' => false,
+            'password' => 'correct-password',
+        ]);
+
+        $this->post(route('login.store'), [
+            'email' => $staff->email,
+            'password' => 'correct-password',
+        ])->assertRedirect(route('login'))
+            ->assertSessionHasErrors('email');
+
+        $this->assertGuest();
     }
 }

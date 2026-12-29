@@ -18,14 +18,13 @@ class RegistrarUserSeeder extends Seeder
             return;
         }
 
-        // يحدّث الحساب الموجود بالبريد نفسه أو ينشئه بدور مسؤول التسجيل.
-        User::updateOrCreate(
-            ['email' => $email],
-            [
-                'name' => env('VERIXA_REGISTRAR_NAME', 'عادل الحاج'),
-                'password' => $password,
-                'role' => 'registrar',
-            ]
-        );
+        // لا يخفض هذا البذر صلاحية حساب عادل بعد تعيينه مديرًا.
+        $user = User::firstOrNew(['email' => $email]);
+        $user->fill([
+            'name' => env('VERIXA_REGISTRAR_NAME', 'عادل الحاج'),
+            'password' => $password,
+            'role' => $user->role === 'admin' ? 'admin' : 'registrar',
+        ]);
+        $user->save();
     }
 }
